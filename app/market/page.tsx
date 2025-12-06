@@ -324,7 +324,7 @@ export default function MarketPage() {
               >
                 <div className={`h-1 ${getCategoryColor(nft.category).split(' ')[0]}`} />
 
-                <div className="p-6">
+                <div className="p-6 flex flex-col h-full">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono text-gray-500">#{nft.tokenId}</span>
                     <div className="flex items-center gap-2">
@@ -339,34 +339,36 @@ export default function MarketPage() {
                     </div>
                   </div>
 
-                  <h3 className="text-base font-semibold text-white mb-3 line-clamp-2 group-hover:text-[#5CFFB5] transition-colors">
+                  <h3 className="text-sm font-semibold text-white mb-3 h-10 line-clamp-2 group-hover:text-[#5CFFB5] transition-colors">
                     {nft.title}
                   </h3>
 
-                  {nft.status === "Resolved" ? (
-                    <div className="mb-4 p-3 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded">
-                      <p className="text-xs text-[#5CFFB5] mb-1">AI Answer</p>
-                      <p className="text-sm text-white font-medium truncate">
-                        {nft.winningOption}
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="mb-4 p-3 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded">
-                      {isResolvable(nft.endTime) ? (
-                        <>
-                          <p className="text-xs text-[#5CFFB5] mb-1">Ready to Resolve</p>
-                          <p className="text-sm text-[#5CFFB5] font-medium">Resolution available now</p>
-                        </>
-                      ) : (
-                        <>
-                          <p className="text-xs text-[#A57CFF] mb-1">Time Remaining</p>
-                          <p className="text-sm text-white font-medium">{getTimeRemaining(nft.endTime)}</p>
-                        </>
-                      )}
-                    </div>
-                  )}
+                  <div className="flex-1">
+                    {nft.status === "Resolved" ? (
+                      <div className="p-3 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded h-16 flex flex-col justify-center">
+                        <p className="text-xs text-[#5CFFB5] mb-1">AI Answer</p>
+                        <p className="font-pixel text-xs text-white truncate">
+                          {nft.winningOption}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="p-3 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded h-16 flex flex-col justify-center">
+                        {isResolvable(nft.endTime) ? (
+                          <>
+                            <p className="text-xs text-[#5CFFB5] mb-1">Ready to Resolve</p>
+                            <p className="font-pixel text-xs text-[#5CFFB5]">Resolution available now</p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-xs text-[#A57CFF] mb-1">Time Remaining</p>
+                            <p className="font-pixel text-xs text-white">{getTimeRemaining(nft.endTime)}</p>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
 
-                  <div className="flex items-center justify-between text-xs text-gray-500">
+                  <div className="flex items-center justify-between text-xs text-gray-500 mt-4">
                     <span>by {formatAddress(nft.creator)}</span>
                     <a
                       href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${nft.tokenId}`}
@@ -437,7 +439,7 @@ export default function MarketPage() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-lg font-bold text-white mb-4 leading-tight">
+                  <h2 className="font-pixel text-sm text-white mb-4 leading-relaxed">
                     {selectedNFT.record.title}
                   </h2>
 
@@ -552,7 +554,7 @@ export default function MarketPage() {
                                 </svg>
                               </div>
                             </div>
-                            <p className="text-center text-[#5CFFB5] font-medium mb-2">
+                            <p className="text-center text-[#5CFFB5] font-pixel text-xs mb-2">
                               Ready for Resolution
                             </p>
                             <p className="text-center text-gray-400 text-sm mb-5">
@@ -598,7 +600,7 @@ export default function MarketPage() {
                                 </svg>
                               </div>
                             </div>
-                            <p className="text-center text-[#A57CFF] font-medium mb-2">
+                            <p className="text-center text-[#A57CFF] font-pixel text-xs mb-2">
                               Waiting Period
                             </p>
                             <p className="text-center text-gray-400 text-sm mb-4">
