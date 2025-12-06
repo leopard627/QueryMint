@@ -173,6 +173,11 @@ export default function Home() {
       return;
     }
 
+    if (!walletClient || !publicClient) {
+      setError("Wallet not ready. Please ensure you're on Avalanche Fuji network.");
+      return;
+    }
+
     if (!question.trim()) {
       setError("Please enter a question");
       return;
@@ -183,11 +188,45 @@ export default function Home() {
     setCreateResult(null);
 
     try {
+      // Step 1: Process USDC payment
+      setLoadingStep("Processing USDC payment...");
+
+      const USDC_ADDRESS = "0x5425890298aed601595a70AB815c96711a31Bc65";
+      const PAYMENT_RECEIVER = "0x1Fd0e803880C9A952d3751Eadfc7653927EcaE8F";
+      const PAYMENT_AMOUNT = BigInt(1000); // 0.001 USDC (6 decimals)
+
+      const erc20Abi = [
+        {
+          name: "transfer",
+          type: "function",
+          inputs: [
+            { name: "to", type: "address" },
+            { name: "amount", type: "uint256" }
+          ],
+          outputs: [{ name: "", type: "bool" }]
+        }
+      ] as const;
+
+      const paymentTxHash = await walletClient.writeContract({
+        address: USDC_ADDRESS as `0x${string}`,
+        abi: erc20Abi,
+        functionName: "transfer",
+        args: [PAYMENT_RECEIVER as `0x${string}`, PAYMENT_AMOUNT],
+        account: address,
+        chain: walletClient.chain,
+      });
+
+      await publicClient.waitForTransactionReceipt({ hash: paymentTxHash });
+
+      // Step 2: Create market with payment proof
       setLoadingStep("Creating market...");
       const endTime = Math.floor(Date.now() / 1000) + resolutionPeriod;
       const response = await fetch("/api/create-query", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-PAYMENT-TX": paymentTxHash,
+        },
         body: JSON.stringify({
           question: question.trim(),
           category,
@@ -343,7 +382,7 @@ export default function Home() {
           <p className="text-gray-400 max-w-2xl mx-auto">
             {mode === "instant"
               ? "Use x402 protocol to pay for AI Oracle queries powered by Flock.io. Get verifiable answers minted as NFTs on Avalanche."
-              : "Create prediction markets for free. Anyone can resolve them later using AI Oracle."}
+              : "Create prediction markets with x402 payment. Anyone can resolve them later using AI Oracle."}
           </p>
         </div>
 
@@ -372,7 +411,7 @@ export default function Home() {
               }`}
             >
               Create Market
-              <span className="ml-2 text-xs opacity-70">Free</span>
+              <span className="ml-2 text-xs opacity-70">{QUERY_PRICE}</span>
             </button>
           </div>
         </div>
@@ -530,7 +569,7 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  Create Market (Free)
+                  Pay {QUERY_PRICE} & Create Market
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
@@ -542,7 +581,7 @@ export default function Home() {
               {mode === "instant" ? (
                 <>Powered by <span className="text-purple-400">x402</span> payment protocol</>
               ) : (
-                <>Market will be created as pending NFT on Avalanche</>
+                <>Pay {QUERY_PRICE} to create market NFT on Avalanche</>
               )}
             </p>
           </form>
