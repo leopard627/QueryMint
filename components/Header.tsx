@@ -24,9 +24,11 @@ export function Header() {
         {/* Logo */}
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <div className="w-10 h-10 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/25">
-              <span className="text-white font-bold text-lg">Q</span>
-            </div>
+            <img
+              src="https://s3.ap-northeast-2.amazonaws.com/alpsoft.io/manual/query-mint.png"
+              alt="QueryMint"
+              className="h-10 w-auto"
+            />
             <div>
               <h1 className="text-xl font-bold text-white">QueryMint</h1>
               <p className="text-xs text-gray-400">Prediction Market Maker</p>
