@@ -383,7 +383,7 @@ export default function PreviewPage() {
                 <span className="text-gray-500 text-sm font-mono">#{tokenId}</span>
               </div>
 
-              <h1 className="text-xl font-bold text-white mb-4 leading-tight">
+              <h1 className="font-pixel text-sm text-white mb-4 leading-relaxed">
                 {record.title}
               </h1>
 
@@ -406,7 +406,7 @@ export default function PreviewPage() {
             {/* Chart */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-white font-semibold">Price History</h2>
+                <h2 className="font-pixel text-xs text-white">Price History</h2>
                 <div className="flex gap-2">
                   {(["1D", "1W", "1M", "All"] as const).map((period) => (
                     <button
@@ -436,8 +436,8 @@ export default function PreviewPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[#5CFFB5] text-sm">Resolved by AI Oracle</p>
-                    <p className="text-lg font-bold text-white">{record.winningOption}</p>
+                    <p className="text-[#5CFFB5] text-xs">Resolved by AI Oracle</p>
+                    <p className="font-pixel text-sm text-white">{record.winningOption}</p>
                   </div>
                 </div>
                 {record.aiReasoning && (
@@ -451,7 +451,7 @@ export default function PreviewPage() {
 
             {/* AI Oracle Info */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
-              <h2 className="text-white font-semibold mb-4">Resolution Info</h2>
+              <h2 className="font-pixel text-xs text-white mb-4">Resolution Info</h2>
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
                   <p className="text-xs text-gray-500 mb-1">AI Provider</p>
@@ -466,7 +466,7 @@ export default function PreviewPage() {
 
             {/* Activity Feed */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
-              <h2 className="text-white font-semibold mb-4">Recent Activity</h2>
+              <h2 className="font-pixel text-xs text-white mb-4">Recent Activity</h2>
               <div className="space-y-3">
                 {generateActivity(record.title).map((activity, i) => (
                   <div key={i} className="flex items-center justify-between py-2 border-b border-[#2a2a2a] last:border-0">
@@ -496,7 +496,7 @@ export default function PreviewPage() {
             {/* Comments */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-white font-semibold">Comments ({getComments(record.category).length})</h2>
+                <h2 className="font-pixel text-xs text-white">Comments ({getComments(record.category).length})</h2>
               </div>
               <div className="space-y-4">
                 {getComments(record.category).map((comment, i) => (
@@ -529,7 +529,7 @@ export default function PreviewPage() {
 
             {/* Related Markets */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
-              <h2 className="text-white font-semibold mb-4">Related Markets</h2>
+              <h2 className="font-pixel text-xs text-white mb-4">Related Markets</h2>
               <div className="space-y-3">
                 {getRelatedMarkets(record.category).map((market, i) => (
                   <div key={i} className="p-4 bg-[#050507] rounded border border-[#2a2a2a] hover:border-[#5CFFB5]/30 transition-all cursor-pointer mint-glow-hover pixel-transition">
@@ -558,8 +558,8 @@ export default function PreviewPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <p className="text-white font-bold text-lg mb-2">Market Resolved</p>
-                  <p className="text-gray-400 text-sm">Winner: {record.winningOption}</p>
+                  <p className="font-pixel text-xs text-white mb-2">Market Resolved</p>
+                  <p className="text-gray-400 text-sm">Winner: <span className="text-[#5CFFB5]">{record.winningOption}</span></p>
                 </div>
               ) : (
                 <>
@@ -650,7 +650,7 @@ export default function PreviewPage() {
 
             {/* Market Stats */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
-              <h3 className="text-white font-semibold mb-4">Market Stats</h3>
+              <h3 className="font-pixel text-xs text-white mb-4">Market Stats</h3>
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-gray-500 text-sm">Volume</span>
