@@ -29,21 +29,21 @@ export function Header() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">QueryMint</h1>
-              <p className="text-xs text-gray-400">AI Oracle on Avalanche</p>
+              <p className="text-xs text-gray-400">Prediction Market Maker</p>
             </div>
           </Link>
 
           {/* Navigation */}
           <nav className="hidden sm:flex items-center gap-1 ml-4">
             <Link
-              href="/"
+              href="/create"
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                pathname === "/"
+                pathname === "/create"
                   ? "bg-white/10 text-white"
                   : "text-gray-400 hover:text-white hover:bg-white/5"
               }`}
             >
-              Query
+              Create
             </Link>
             <Link
               href="/market"
