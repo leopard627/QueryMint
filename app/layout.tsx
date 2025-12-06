@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "QueryMint - Prediction Market Maker with AI Oracle",
-  description: "Create prediction markets instantly. AI Oracle resolves outcomes with transparent, on-chain reasoning.",
+  title: "QueryMint - Prediction Market Maker with AI Agent",
+  description: "Create prediction markets instantly. AI Agent via Flock.io resolves outcomes with GPT, Gemini, Claude & more.",
 };
 
 export default function RootLayout({

@@ -449,7 +449,7 @@ export default function PreviewPage() {
               </div>
             )}
 
-            {/* AI Oracle Info */}
+            {/* AI Agent Info */}
             <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <h2 className="font-pixel text-xs text-white mb-4">Resolution Info</h2>
               <div className="grid grid-cols-2 gap-4">
@@ -662,7 +662,7 @@ export default function PreviewPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-500 text-sm">Resolution</span>
-                  <span className="text-white text-sm">AI Oracle</span>
+                  <span className="text-white text-sm">AI Agent</span>
                 </div>
               </div>
             </div>

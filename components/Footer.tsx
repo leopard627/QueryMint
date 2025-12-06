@@ -25,7 +25,7 @@ export function Footer() {
             </span>
             <span className="text-gray-600">+</span>
             <span className="px-2 py-1 bg-[#A57CFF]/10 text-[#A57CFF] rounded border border-[#A57CFF]/20 pixel-transition hover:bg-[#A57CFF]/20">
-              Flock.io
+              Flock.io AI Agent
             </span>
             <span className="text-gray-600">+</span>
             <span className="px-2 py-1 bg-red-500/10 text-red-400 rounded border border-red-500/20 pixel-transition hover:bg-red-500/20">
@@ -56,7 +56,7 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="mt-6 pt-4 border-t border-[#2a2a2a] text-center text-[10px] text-gray-600">
-          2025 QueryMint. Powered by Qwen3-30B AI Oracle.
+          2025 QueryMint. AI Agent powered by Flock.io (GPT, Gemini, Claude & more)
         </div>
       </div>
     </footer>

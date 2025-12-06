@@ -127,7 +127,7 @@ export default function LandingPage() {
                     <svg className="w-5 h-5 text-[#5CFFB5] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    AI Oracle resolution - Flock.io provides unbiased decisions
+                    AI Oracle resolution - AI Agent provides unbiased decisions
                   </li>
                   <li className="flex items-start gap-3">
                     <svg className="w-5 h-5 text-[#5CFFB5] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,7 +174,7 @@ export default function LandingPage() {
                 {
                   step: "04",
                   title: "AI Resolution",
-                  desc: "Flock.io AI resolves with transparent reasoning",
+                  desc: "AI Agent resolves with transparent reasoning",
                   color: "#A57CFF",
                 },
               ].map((item) => (
@@ -209,7 +209,7 @@ export default function LandingPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { name: "Avalanche", desc: "Blockchain", color: "#E84142" },
-                { name: "Flock.io", desc: "AI Oracle", color: "#A57CFF" },
+                { name: "Flock.io", desc: "AI Agent", color: "#A57CFF" },
                 { name: "x402", desc: "Payments", color: "#5CFFB5" },
                 { name: "Next.js", desc: "Frontend", color: "#ffffff" },
               ].map((tech) => (

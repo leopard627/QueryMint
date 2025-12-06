@@ -336,7 +336,7 @@ export default function CreatePage() {
         }
       }
 
-      setLoadingStep("AI Oracle processing...");
+      setLoadingStep("AI Agent processing...");
       const data = await response.json();
 
       if (!response.ok) {
@@ -381,7 +381,7 @@ export default function CreatePage() {
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             {mode === "instant"
-              ? "Use x402 protocol to pay for AI Oracle queries powered by Flock.io. Get verifiable answers minted as NFTs on Avalanche."
+              ? "Use x402 protocol to pay for AI Agent queries via Flock.io. Supports GPT, Gemini, Claude & more. Get verifiable answers minted as NFTs on Avalanche."
               : "Create prediction markets with x402 payment. Anyone can resolve them later using AI Oracle."}
           </p>
         </div>
@@ -598,7 +598,7 @@ export default function CreatePage() {
               </div>
               <div>
                 <h3 className="font-pixel text-sm text-white">Query Resolved!</h3>
-                <p className="text-sm text-gray-400">x402 payment verified, AI Oracle answered</p>
+                <p className="text-sm text-gray-400">x402 payment verified, AI Agent answered</p>
               </div>
             </div>
 
@@ -727,7 +727,7 @@ export default function CreatePage() {
         <div className="grid md:grid-cols-4 gap-4">
           {[
             { num: "01", title: "x402 Pay", desc: "Pay 0.001 USDC via x402", color: "#A57CFF" },
-            { num: "02", title: "AI Oracle", desc: "Flock.io Qwen AI analyzes", color: "#5CFFB5" },
+            { num: "02", title: "AI Agent", desc: "Flock.io (GPT, Gemini, Claude)", color: "#5CFFB5" },
             { num: "03", title: "Query", desc: "Get verified answer", color: "#5CFFB5" },
             { num: "04", title: "NFT Mint", desc: "Recorded on Avalanche", color: "#A57CFF" },
           ].map((step) => (
