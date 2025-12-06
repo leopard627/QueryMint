@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       success: true,
       tokenId: mintResult.tokenId,
       txHash: mintResult.txHash,
-      explorerUrl: `https://subnets-test.avax.network/c-chain/tx/${mintResult.txHash}`,
+      explorerUrl: `https://testnet.snowscan.xyz/tx/${mintResult.txHash}`,
       query: {
         question,
         category,

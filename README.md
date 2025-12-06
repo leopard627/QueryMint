@@ -116,7 +116,7 @@ npx hardhat run scripts/deploy.cjs --network fuji
 ## Links
 
 - **Live Demo**: [Coming Soon]
-- **Contract Explorer**: [View on Snowtrace](https://subnets-test.avax.network/c-chain/address/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d)
+- **Contract Explorer**: [View on Snowscan](https://testnet.snowscan.xyz/address/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d)
 
 ## License
 

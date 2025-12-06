@@ -22,7 +22,7 @@ export const AVALANCHE_FUJI_CONFIG = {
   chainId: 43113,
   name: "Avalanche Fuji",
   rpcUrl: "https://api.avax-test.network/ext/bc/C/rpc",
-  explorerUrl: "https://subnets-test.avax.network/c-chain",
+  explorerUrl: "https://testnet.snowscan.xyz",
 };
 
 /**

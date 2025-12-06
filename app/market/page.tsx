@@ -182,8 +182,24 @@ export default function MarketPage() {
     });
   };
 
-  const isExpired = (endTime: string) => {
+  const isResolvable = (endTime: string) => {
     return parseInt(endTime) * 1000 < Date.now();
+  };
+
+  const getTimeRemaining = (endTime: string) => {
+    const end = parseInt(endTime) * 1000;
+    const now = Date.now();
+    const diff = end - now;
+
+    if (diff <= 0) return null;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    if (days > 0) return `${days}d ${hours}h`;
+    if (hours > 0) return `${hours}h ${minutes}m`;
+    return `${minutes}m`;
   };
 
   const getCategoryColor = (category: string) => {
@@ -336,18 +352,34 @@ export default function MarketPage() {
                     </div>
                   ) : (
                     <div className="mb-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl">
-                      <p className="text-xs text-yellow-400 mb-1">
-                        {isExpired(nft.endTime) ? "Ready for Resolution" : "Awaiting Resolution"}
-                      </p>
-                      <p className="text-sm text-gray-300">
-                        Ends: {formatDate(nft.endTime)}
-                      </p>
+                      {isResolvable(nft.endTime) ? (
+                        <>
+                          <p className="text-xs text-green-400 mb-1">Ready to Resolve</p>
+                          <p className="text-sm text-green-300 font-medium">Resolution available now</p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-xs text-yellow-400 mb-1">Time Remaining</p>
+                          <p className="text-sm text-white font-medium">{getTimeRemaining(nft.endTime)}</p>
+                        </>
+                      )}
                     </div>
                   )}
 
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span>by {formatAddress(nft.creator)}</span>
-                    <span>{formatDate(nft.createdAt)}</span>
+                    <a
+                      href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${nft.tokenId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-purple-400 hover:text-purple-300 flex items-center gap-1"
+                    >
+                      Explorer
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -477,71 +509,126 @@ export default function MarketPage() {
                         </div>
                       </div>
 
-                      {/* Verification */}
-                      <div className="p-3 bg-slate-800/50 rounded-lg">
-                        <p className="text-xs text-gray-500 mb-1">Verification Hash</p>
-                        <p className="text-xs text-gray-400 font-mono truncate">
-                          {selectedNFT.record.verificationHash}
-                        </p>
+                      {/* Verification & Explorer */}
+                      <div className="space-y-3">
+                        <div className="p-3 bg-slate-800/50 rounded-lg">
+                          <p className="text-xs text-gray-500 mb-1">Verification Hash</p>
+                          <p className="text-xs text-gray-400 font-mono truncate">
+                            {selectedNFT.record.verificationHash}
+                          </p>
+                        </div>
+                        <a
+                          href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${selectedNFT.tokenId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
+                        >
+                          <span className="text-sm">View on Explorer</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                        </a>
                       </div>
                     </>
                   ) : (
                     <>
                       {/* Pending State */}
                       <div className="mb-6">
-                        <div className="p-6 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 rounded-xl">
-                          <div className="flex items-center justify-center gap-3 mb-4">
-                            <div className="w-12 h-12 bg-yellow-500/20 rounded-full flex items-center justify-center">
-                              <svg className="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                              </svg>
+                        {isResolvable(selectedNFT.record.endTime) ? (
+                          <div className="p-6 bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
+                            <div className="flex items-center justify-center gap-3 mb-4">
+                              <div className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                              </div>
                             </div>
-                          </div>
-                          <p className="text-center text-yellow-300 font-medium mb-2">
-                            Awaiting Resolution
-                          </p>
-                          <p className="text-center text-gray-400 text-sm mb-5">
-                            This market needs AI Oracle to determine the answer
-                          </p>
+                            <p className="text-center text-green-300 font-medium mb-2">
+                              Ready for Resolution
+                            </p>
+                            <p className="text-center text-gray-400 text-sm mb-5">
+                              Time has passed. This market can now be resolved by AI Oracle.
+                            </p>
 
-                          {isConnected ? (
-                            <button
-                              onClick={() => handleResolve(selectedNFT.tokenId, selectedNFT.record.title)}
-                              disabled={resolving}
-                              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold rounded-xl hover:from-yellow-400 hover:to-orange-400 transition-all disabled:opacity-50 shadow-lg shadow-orange-500/20"
-                            >
-                              {resolving ? (
-                                <>
-                                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                                  </svg>
-                                  <span>{resolveStep}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                  </svg>
-                                  <span>Resolve Now</span>
-                                  <span className="px-2 py-0.5 bg-black/20 rounded text-xs">$0.001</span>
-                                </>
-                              )}
-                            </button>
-                          ) : (
-                            <div className="text-center p-3 bg-white/5 rounded-lg">
-                              <p className="text-gray-400 text-sm">
-                                Connect wallet to resolve
-                              </p>
+                            {isConnected ? (
+                              <button
+                                onClick={() => handleResolve(selectedNFT.tokenId, selectedNFT.record.title)}
+                                disabled={resolving}
+                                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-xl hover:from-green-400 hover:to-emerald-400 transition-all disabled:opacity-50 shadow-lg shadow-green-500/20"
+                              >
+                                {resolving ? (
+                                  <>
+                                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                    </svg>
+                                    <span>{resolveStep}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                    <span>Resolve Now</span>
+                                    <span className="px-2 py-0.5 bg-white/20 rounded text-xs">$0.001</span>
+                                  </>
+                                )}
+                              </button>
+                            ) : (
+                              <div className="text-center p-3 bg-white/5 rounded-lg">
+                                <p className="text-gray-400 text-sm">Connect wallet to resolve</p>
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="p-6 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 rounded-xl">
+                            <div className="flex items-center justify-center gap-3 mb-4">
+                              <div className="w-12 h-12 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                                <svg className="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                              </div>
                             </div>
-                          )}
-                        </div>
+                            <p className="text-center text-yellow-300 font-medium mb-2">
+                              Waiting Period
+                            </p>
+                            <p className="text-center text-gray-400 text-sm mb-4">
+                              Resolution will be available after the waiting period ends
+                            </p>
+                            <div className="text-center p-4 bg-yellow-500/10 rounded-lg mb-4">
+                              <p className="text-xs text-yellow-400 mb-1">Time Remaining</p>
+                              <p className="text-2xl font-bold text-white">{getTimeRemaining(selectedNFT.record.endTime)}</p>
+                            </div>
+                            <button
+                              disabled
+                              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-600 text-gray-400 font-bold rounded-xl cursor-not-allowed"
+                            >
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                              </svg>
+                              <span>Resolution Locked</span>
+                            </button>
+                          </div>
+                        )}
                       </div>
 
-                      {/* End time info */}
-                      <div className="p-3 bg-slate-800/50 rounded-lg flex items-center justify-between">
-                        <span className="text-xs text-gray-500">Resolution Deadline</span>
-                        <span className="text-sm text-white">{formatDate(selectedNFT.record.endTime)}</span>
+                      {/* Resolution info & Explorer link */}
+                      <div className="space-y-3">
+                        <div className="p-3 bg-slate-800/50 rounded-lg flex items-center justify-between">
+                          <span className="text-xs text-gray-500">Resolution Available</span>
+                          <span className="text-sm text-white">{formatDate(selectedNFT.record.endTime)}</span>
+                        </div>
+                        <a
+                          href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${selectedNFT.tokenId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
+                        >
+                          <span className="text-sm">View on Explorer</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                        </a>
                       </div>
                     </>
                   )}

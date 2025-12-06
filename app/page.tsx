@@ -50,6 +50,17 @@ const QUERY_PRICE = "$0.001 USDC";
 
 type QueryMode = "instant" | "create";
 
+const RESOLUTION_PERIODS = [
+  { label: "1 Hour", value: 60 * 60 },
+  { label: "6 Hours", value: 6 * 60 * 60 },
+  { label: "24 Hours", value: 24 * 60 * 60 },
+  { label: "7 Days", value: 7 * 24 * 60 * 60 },
+  { label: "30 Days", value: 30 * 24 * 60 * 60 },
+  { label: "3 Months", value: 90 * 24 * 60 * 60 },
+  { label: "6 Months", value: 180 * 24 * 60 * 60 },
+  { label: "1 Year", value: 365 * 24 * 60 * 60 },
+];
+
 interface CreateResult {
   success: boolean;
   tokenId: number;
@@ -71,6 +82,7 @@ export default function Home() {
   const [question, setQuestion] = useState("");
   const [category, setCategory] = useState("Crypto");
   const [options, setOptions] = useState(["Yes", "No"]);
+  const [resolutionPeriod, setResolutionPeriod] = useState(24 * 60 * 60); // Default 24 hours
   const [isLoading, setIsLoading] = useState(false);
   const [loadingStep, setLoadingStep] = useState("");
   const [result, setResult] = useState<QueryResult | null>(null);
@@ -172,6 +184,7 @@ export default function Home() {
 
     try {
       setLoadingStep("Creating market...");
+      const endTime = Math.floor(Date.now() / 1000) + resolutionPeriod;
       const response = await fetch("/api/create-query", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -179,6 +192,7 @@ export default function Home() {
           question: question.trim(),
           category,
           walletAddress: address,
+          endTime,
         }),
       });
 
@@ -396,6 +410,34 @@ export default function Home() {
               </select>
             </div>
 
+            {mode === "create" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  Resolution Period
+                  <span className="ml-2 text-xs text-gray-500">(when AI can resolve)</span>
+                </label>
+                <div className="grid grid-cols-4 sm:grid-cols-4 gap-2">
+                  {RESOLUTION_PERIODS.map((period) => (
+                    <button
+                      key={period.value}
+                      type="button"
+                      onClick={() => setResolutionPeriod(period.value)}
+                      className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                        resolutionPeriod === period.value
+                          ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+                          : "bg-white/5 text-gray-400 border border-white/10 hover:border-yellow-500/30 hover:text-yellow-400"
+                      }`}
+                    >
+                      {period.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-gray-500">
+                  Resolution available: {new Date(Date.now() + resolutionPeriod * 1000).toLocaleString()}
+                </p>
+              </div>
+            )}
+
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
                 Answer Options
@@ -586,13 +628,24 @@ export default function Home() {
             </div>
 
             <div className="mb-6 p-4 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-xl border border-yellow-500/20">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-sm text-gray-400 mb-1">Token ID</p>
                   <p className="text-2xl font-bold text-white">#{createResult.tokenId}</p>
                 </div>
                 <div className="px-4 py-2 bg-yellow-500/20 text-yellow-400 text-sm font-medium rounded-lg border border-yellow-500/30">
                   Pending Resolution
+                </div>
+              </div>
+              <div className="pt-3 border-t border-yellow-500/20">
+                <div className="flex items-center gap-2 text-sm">
+                  <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="text-gray-400">Resolution available:</span>
+                  <span className="text-white font-medium">
+                    {new Date(Date.now() + resolutionPeriod * 1000).toLocaleString()}
+                  </span>
                 </div>
               </div>
             </div>

@@ -34,7 +34,7 @@ export function Footer() {
           {/* Right - Links */}
           <div className="flex items-center gap-4 text-xs text-gray-500">
             <a
-              href="https://subnets-test.avax.network/c-chain"
+              href="https://testnet.snowscan.xyz"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"

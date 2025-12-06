@@ -21,7 +21,7 @@ async function main() {
   console.log(`NEXT_PUBLIC_CONTRACT_ADDRESS=${contractAddress}`);
   console.log("");
   console.log("View on explorer:");
-  console.log(`https://subnets-test.avax.network/c-chain/address/${contractAddress}`);
+  console.log(`https://testnet.snowscan.xyz/address/${contractAddress}`);
 }
 
 main()

@@ -102,9 +102,21 @@ export async function POST(request: NextRequest) {
     // Get the query record
     const record = await getQueryRecord(tokenId);
 
-    if (record.status !== 0) {
+    if (Number(record.status) !== 0) {
       return NextResponse.json(
         { error: "Query is already resolved or failed" },
+        { status: 400 }
+      );
+    }
+
+    // Check if resolution time has passed
+    const endTime = Number(record.endTime) * 1000;
+    const now = Date.now();
+    if (now < endTime) {
+      const remainingMs = endTime - now;
+      const hours = Math.ceil(remainingMs / (1000 * 60 * 60));
+      return NextResponse.json(
+        { error: `Resolution not available yet. Please wait ${hours} more hour(s).` },
         { status: 400 }
       );
     }
@@ -145,7 +157,7 @@ export async function POST(request: NextRequest) {
         timestamp,
       },
       txHash: resolveResult.txHash,
-      explorerUrl: `https://subnets-test.avax.network/c-chain/tx/${resolveResult.txHash}`,
+      explorerUrl: `https://testnet.snowscan.xyz/tx/${resolveResult.txHash}`,
       payment: {
         txHash: paymentTxHeader,
         amount: QUERY_PRICE_USDC,
