@@ -57,6 +57,16 @@ export function Header() {
             >
               Market
             </Link>
+            <Link
+              href="/validator"
+              className={`px-4 py-2 rounded text-xs font-medium transition-colors pixel-transition ${
+                pathname === "/validator"
+                  ? "bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30"
+                  : "text-gray-400 hover:text-[#A57CFF] hover:bg-white/5"
+              }`}
+            >
+              Validator
+            </Link>
           </nav>
         </div>
 
