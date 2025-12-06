@@ -55,7 +55,7 @@ querymint/
 
 ## Smart Contract
 
-**Deployed on Avalanche Fuji**: `0xFc7bEdeF0adB990A4159aa338C7BC5206062685d`
+**Deployed on Avalanche Fuji**: `0xF106F161103154B232187C730b0d403A130a16a1`
 
 The QueryMintNFT contract stores:
 - Query title & category
@@ -96,7 +96,7 @@ FLOCK_API_KEY=your_flock_api_key
 PRIVATE_KEY=your_wallet_private_key
 NEXT_PUBLIC_AVALANCHE_FUJI_RPC=https://api.avax-test.network/ext/bc/C/rpc
 NEXT_PUBLIC_CHAIN_ID=43113
-NEXT_PUBLIC_CONTRACT_ADDRESS=0xFc7bEdeF0adB990A4159aa338C7BC5206062685d
+NEXT_PUBLIC_CONTRACT_ADDRESS=0xF106F161103154B232187C730b0d403A130a16a1
 ```
 
 ### Run Development Server
@@ -116,7 +116,7 @@ npx hardhat run scripts/deploy.cjs --network fuji
 ## Links
 
 - **Live Demo**: [Coming Soon]
-- **Contract Explorer**: [View on Snowscan](https://testnet.snowscan.xyz/address/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d)
+- **Contract Explorer**: [View on Snowscan](https://testnet.snowscan.xyz/address/0xF106F161103154B232187C730b0d403A130a16a1)
 
 ## License
 

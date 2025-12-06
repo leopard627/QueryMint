@@ -369,7 +369,7 @@ export default function MarketPage() {
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span>by {formatAddress(nft.creator)}</span>
                     <a
-                      href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${nft.tokenId}`}
+                      href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${nft.tokenId}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
@@ -518,7 +518,7 @@ export default function MarketPage() {
                           </p>
                         </div>
                         <a
-                          href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${selectedNFT.tokenId}`}
+                          href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
@@ -619,7 +619,7 @@ export default function MarketPage() {
                           <span className="text-sm text-white">{formatDate(selectedNFT.record.endTime)}</span>
                         </div>
                         <a
-                          href={`https://testnet.snowscan.xyz/nft/0xFc7bEdeF0adB990A4159aa338C7BC5206062685d/${selectedNFT.tokenId}`}
+                          href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
