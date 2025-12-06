@@ -2,7 +2,7 @@
 
 **AI Oracle on Avalanche** - Pay-per-query AI oracle with NFT-minted responses
 
-> Avalanche Hackathon 2024 Submission
+> Hack2Build: Payments x402 Hackathon (December 2025)
 
 ## Overview
 
