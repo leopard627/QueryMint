@@ -37,7 +37,7 @@ export default function LandingPage() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
                 <Link
                   href="/create"
                   className="group px-8 py-4 bg-[#5CFFB5] text-[#050507] font-pixel text-xs rounded pixel-border pixel-transition hover:bg-[#4de8a3] flex items-center gap-3"
@@ -52,6 +52,17 @@ export default function LandingPage() {
                   className="px-8 py-4 bg-transparent border-2 border-[#5CFFB5]/50 text-[#5CFFB5] font-pixel text-xs rounded pixel-transition hover:bg-[#5CFFB5]/10"
                 >
                   BROWSE MARKETS
+                </Link>
+              </div>
+
+              {/* Validator CTA */}
+              <div className="mb-16">
+                <Link
+                  href="/validator"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#A57CFF]/20 border border-[#A57CFF]/50 text-[#A57CFF] font-pixel text-[10px] rounded pixel-transition hover:bg-[#A57CFF]/30"
+                >
+                  <span className="w-2 h-2 bg-[#A57CFF] rounded-full animate-pulse" />
+                  BECOME A VALIDATOR - STAKE $1M & EARN REWARDS
                 </Link>
               </div>
 

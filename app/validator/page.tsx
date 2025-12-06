@@ -83,7 +83,7 @@ export default function ValidatorPage() {
                 </p>
                 <ul className="space-y-3">
                   {[
-                    "Run AI inference (GPT, Claude, Gemini, Qwen) via Flock.io",
+                    "Run AI inference using QueryMint Agent (GPT, Gemini, Claude supported)",
                     "Aggregate data from multiple trusted sources",
                     "Submit verified results to Avalanche blockchain",
                     "Earn $QMT tokens and resolution fees",
@@ -122,7 +122,7 @@ export default function ValidatorPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { value: "100+", label: "Target Validators", color: "#5CFFB5" },
-                { value: "500", label: "AVAX Min Stake", color: "#A57CFF" },
+                { value: "$1M", label: "Min Stake Value", color: "#A57CFF" },
                 { value: "15%", label: "Est. APY", color: "#5CFFB5" },
                 { value: "$QMT", label: "Reward Token", color: "#A57CFF" },
               ].map((stat, i) => (
@@ -166,7 +166,7 @@ export default function ValidatorPage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 bg-[#A57CFF] rounded-full" />
-                    Stake minimum 500 AVAX
+                    Stake $1,000,000 worth of AVAX or $QMT
                   </li>
                 </ul>
               </div>
@@ -299,8 +299,8 @@ export default function ValidatorPage() {
                     <ul className="space-y-2 text-sm text-gray-400">
                       <li>• Static IP address or dynamic DNS</li>
                       <li>• Docker & Docker Compose installed</li>
-                      <li>• Flock.io API key (free tier available)</li>
-                      <li>• Avalanche wallet with minimum 500 AVAX</li>
+                      <li>• AI API key (OpenAI, Google AI, or Anthropic)</li>
+                      <li>• Avalanche wallet with $1M worth of AVAX or $QMT</li>
                       <li>• Technical knowledge of Linux administration</li>
                     </ul>
                   </div>
@@ -311,16 +311,41 @@ export default function ValidatorPage() {
                 <div className="space-y-6">
                   <h3 className="font-pixel text-sm text-[#5CFFB5]">Staking Requirements</h3>
 
+                  {/* Important Notice */}
+                  <div className="p-6 bg-gradient-to-r from-[#5CFFB5]/10 to-[#A57CFF]/10 rounded border-2 border-[#5CFFB5]/30">
+                    <h4 className="font-pixel text-sm text-white mb-3 flex items-center gap-2">
+                      <span className="text-[#5CFFB5]">★</span> Minimum Stake Requirement
+                    </h4>
+                    <p className="text-gray-300 mb-4">
+                      To become an AI Oracle Validator, you must stake assets worth at least <span className="text-[#5CFFB5] font-bold">$1,000,000 USD</span> in either:
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="p-4 bg-[#050507] rounded border border-[#5CFFB5]/30 text-center">
+                        <div className="font-pixel text-xl text-[#5CFFB5] mb-1">AVAX</div>
+                        <div className="text-sm text-gray-400">Avalanche Native Token</div>
+                        <div className="text-xs text-gray-500 mt-2">~28,500 AVAX at $35</div>
+                      </div>
+                      <div className="p-4 bg-[#050507] rounded border border-[#A57CFF]/30 text-center">
+                        <div className="font-pixel text-xl text-[#A57CFF] mb-1">$QMT</div>
+                        <div className="text-sm text-gray-400">QueryMint Token</div>
+                        <div className="text-xs text-gray-500 mt-2">20M $QMT at $0.05</div>
+                      </div>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-4 text-center">
+                      * Mixed staking (AVAX + $QMT) is supported. Total value must equal $1M USD.
+                    </p>
+                  </div>
+
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="p-6 bg-[#050507] rounded border border-[#5CFFB5]/30 text-center">
-                      <div className="font-pixel text-2xl text-[#5CFFB5] mb-2">500</div>
-                      <div className="text-sm text-gray-400">AVAX Minimum</div>
-                      <div className="text-xs text-gray-600 mt-1">~$17,500 USD</div>
+                      <div className="font-pixel text-2xl text-[#5CFFB5] mb-2">$1M</div>
+                      <div className="text-sm text-gray-400">Minimum Stake Value</div>
+                      <div className="text-xs text-gray-600 mt-1">AVAX or $QMT</div>
                     </div>
                     <div className="p-6 bg-[#050507] rounded border border-[#A57CFF]/30 text-center">
-                      <div className="font-pixel text-2xl text-[#A57CFF] mb-2">2,000</div>
-                      <div className="text-sm text-gray-400">AVAX Recommended</div>
-                      <div className="text-xs text-gray-600 mt-1">~$70,000 USD</div>
+                      <div className="font-pixel text-2xl text-[#A57CFF] mb-2">$2M+</div>
+                      <div className="text-sm text-gray-400">Recommended</div>
+                      <div className="text-xs text-gray-600 mt-1">For higher APY tier</div>
                     </div>
                     <div className="p-6 bg-[#050507] rounded border border-white/20 text-center">
                       <div className="font-pixel text-2xl text-white mb-2">14 Days</div>
@@ -349,38 +374,39 @@ export default function ValidatorPage() {
                       <thead>
                         <tr className="text-gray-500 border-b border-[#2a2a2a]">
                           <th className="text-left py-2">Tier</th>
-                          <th className="text-left py-2">Stake</th>
+                          <th className="text-left py-2">Stake Value</th>
                           <th className="text-left py-2">APY</th>
                           <th className="text-left py-2">Benefits</th>
                         </tr>
                       </thead>
                       <tbody className="text-gray-400">
                         <tr className="border-b border-[#2a2a2a]">
-                          <td className="py-2 text-white">Bronze</td>
-                          <td className="py-2">500 AVAX</td>
+                          <td className="py-2 text-white">Standard</td>
+                          <td className="py-2">$1,000,000</td>
                           <td className="py-2 text-[#5CFFB5]">12%</td>
                           <td className="py-2">Basic validator</td>
                         </tr>
                         <tr className="border-b border-[#2a2a2a]">
-                          <td className="py-2 text-white">Silver</td>
-                          <td className="py-2">1,000 AVAX</td>
+                          <td className="py-2 text-white">Pro</td>
+                          <td className="py-2">$2,000,000</td>
                           <td className="py-2 text-[#5CFFB5]">15%</td>
                           <td className="py-2">Priority queries</td>
                         </tr>
                         <tr className="border-b border-[#2a2a2a]">
-                          <td className="py-2 text-white">Gold</td>
-                          <td className="py-2">2,000 AVAX</td>
+                          <td className="py-2 text-white">Elite</td>
+                          <td className="py-2">$5,000,000</td>
                           <td className="py-2 text-[#5CFFB5]">18%</td>
                           <td className="py-2">Governance boost</td>
                         </tr>
                         <tr>
-                          <td className="py-2 text-white">Platinum</td>
-                          <td className="py-2">5,000+ AVAX</td>
+                          <td className="py-2 text-white">Titan</td>
+                          <td className="py-2">$10,000,000+</td>
                           <td className="py-2 text-[#5CFFB5]">20%</td>
                           <td className="py-2">All benefits + Presale</td>
                         </tr>
                       </tbody>
                     </table>
+                    <p className="text-xs text-gray-500 mt-3">* Stake can be AVAX, $QMT, or a combination of both</p>
                   </div>
                 </div>
               )}
@@ -428,10 +454,12 @@ nano .env
 
 # Required configurations:
 VALIDATOR_PRIVATE_KEY=your_wallet_private_key
-FLOCK_API_KEY=your_flock_api_key
+OPENAI_API_KEY=your_openai_key          # For GPT
+GOOGLE_AI_KEY=your_google_key           # For Gemini (optional)
+ANTHROPIC_API_KEY=your_anthropic_key    # For Claude (optional)
 AVALANCHE_RPC=https://api.avax-test.network/ext/bc/C/rpc
 NODE_NAME=your_validator_name
-STAKE_AMOUNT=500`}
+STAKE_AMOUNT=1000000`}
                       </pre>
                     </div>
 
@@ -507,20 +535,20 @@ npm run status`}
                       <h4 className="text-white text-sm mb-4">Estimated Monthly Earnings</h4>
                       <ul className="space-y-3">
                         <li className="flex justify-between items-center text-sm">
-                          <span className="text-gray-400">Bronze (500 AVAX)</span>
-                          <span className="text-white">~$200/month</span>
+                          <span className="text-gray-400">Standard ($1M)</span>
+                          <span className="text-white">~$10,000/month</span>
                         </li>
                         <li className="flex justify-between items-center text-sm">
-                          <span className="text-gray-400">Silver (1,000 AVAX)</span>
-                          <span className="text-white">~$450/month</span>
+                          <span className="text-gray-400">Pro ($2M)</span>
+                          <span className="text-white">~$25,000/month</span>
                         </li>
                         <li className="flex justify-between items-center text-sm">
-                          <span className="text-gray-400">Gold (2,000 AVAX)</span>
-                          <span className="text-white">~$1,000/month</span>
+                          <span className="text-gray-400">Elite ($5M)</span>
+                          <span className="text-white">~$75,000/month</span>
                         </li>
                         <li className="flex justify-between items-center text-sm">
-                          <span className="text-gray-400">Platinum (5,000+ AVAX)</span>
-                          <span className="text-white">~$2,800+/month</span>
+                          <span className="text-gray-400">Titan ($10M+)</span>
+                          <span className="text-white">~$165,000+/month</span>
                         </li>
                       </ul>
                     </div>
@@ -677,7 +705,7 @@ npm run status`}
                     },
                     {
                       q: "What AI models can I use?",
-                      a: "Through Flock.io integration, validators can access GPT-4, Claude, Gemini, Qwen, and other models. The specific model used depends on the query type and configuration."
+                      a: "QueryMint Agent supports multiple AI providers including OpenAI (GPT-4), Google (Gemini), and Anthropic (Claude). You can configure your preferred model in the validator settings."
                     },
                     {
                       q: "When will the mainnet launch?",
@@ -731,19 +759,19 @@ npm run status`}
               </div>
 
               <a
-                href="https://forms.gle/querymint-validator"
+                href="https://t.me/flux88888"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-[#5CFFB5] text-[#050507] font-pixel text-xs rounded pixel-border pixel-transition hover:bg-[#4de8a3] mint-glow"
               >
-                APPLY TO BECOME VALIDATOR
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
                 </svg>
+                CONTACT ON TELEGRAM
               </a>
 
               <p className="text-xs text-gray-500 mt-4">
-                Applications are reviewed within 48 hours. Testnet validators will be onboarded first.
+                Contact <span className="text-[#5CFFB5]">@flux88888</span> on Telegram to apply. Applications are reviewed within 48 hours.
               </p>
             </div>
           </div>
