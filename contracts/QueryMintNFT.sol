@@ -190,6 +190,9 @@ contract QueryMintNFT is ERC721, ERC721URIStorage, Ownable {
         return _tokenIdCounter;
     }
 
+    // Default NFT image URL
+    string private constant NFT_IMAGE_URL = "https://s3.ap-northeast-2.amazonaws.com/alpsoft.io/manual/query-mint.png";
+
     /**
      * @dev Generate on-chain metadata for the token
      */
@@ -219,7 +222,7 @@ contract QueryMintNFT is ERC721, ERC721URIStorage, Ownable {
         string memory json = string(abi.encodePacked(
             '{"name":"QueryMint #', tokenId.toString(), ': ', record.title, '",',
             '"description":"AI Oracle Query Result NFT - ', record.title, '",',
-            '"image":"data:image/svg+xml;base64,', _generateSVG(tokenId, record), '",',
+            '"image":"', NFT_IMAGE_URL, '",',
             '"attributes":', attributes, '}'
         ));
 
