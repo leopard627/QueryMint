@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useAccount, useWalletClient, usePublicClient } from "wagmi";
 import { parseUnits, encodeFunctionData } from "viem";
-import { Header } from "@/components";
+import { Header, Footer } from "@/components";
 
 interface NFTItem {
   tokenId: number;
@@ -204,59 +204,59 @@ export default function MarketPage() {
 
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
-      Crypto: "from-orange-500 to-yellow-500",
-      Sports: "from-green-500 to-emerald-500",
-      Politics: "from-blue-500 to-indigo-500",
-      Entertainment: "from-pink-500 to-rose-500",
-      Technology: "from-cyan-500 to-blue-500",
-      Science: "from-purple-500 to-violet-500",
-      Finance: "from-emerald-500 to-teal-500",
-      General: "from-gray-500 to-slate-500",
+      Crypto: "bg-orange-500/20 text-orange-400 border-orange-500/30",
+      Sports: "bg-green-500/20 text-green-400 border-green-500/30",
+      Politics: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+      Entertainment: "bg-pink-500/20 text-pink-400 border-pink-500/30",
+      Technology: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      Science: "bg-[#A57CFF]/20 text-[#A57CFF] border-[#A57CFF]/30",
+      Finance: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      General: "bg-gray-500/20 text-gray-400 border-gray-500/30",
     };
     return colors[category] || colors.General;
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-[#050507] flex flex-col noise-bg">
       <Header />
 
-      <main className="max-w-7xl mx-auto px-6 py-12">
+      <main className="flex-1 max-w-7xl mx-auto px-6 py-12 w-full relative z-10">
         {/* Title */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-4">
-            Prediction Market
+          <h1 className="font-pixel text-2xl md:text-3xl text-white mb-4">
+            Prediction <span className="text-[#5CFFB5]">Market</span>
           </h1>
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-400">
             Create markets & resolve with AI Oracle
           </p>
         </div>
 
         {/* Tabs */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white/5 border border-white/10 rounded-xl p-1">
+          <div className="inline-flex bg-white/5 border-2 border-[#2a2a2a] rounded p-1">
             <button
               onClick={() => setActiveTab("pending")}
-              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+              className={`px-6 py-3 rounded text-sm font-medium transition-all pixel-transition ${
                 activeTab === "pending"
-                  ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+                  ? "bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30"
                   : "text-gray-400 hover:text-white"
               }`}
             >
               Pending
-              <span className="ml-2 px-2 py-0.5 bg-yellow-500/20 rounded-full text-xs">
+              <span className="ml-2 px-2 py-0.5 bg-[#A57CFF]/20 rounded text-xs">
                 {pendingCount}
               </span>
             </button>
             <button
               onClick={() => setActiveTab("resolved")}
-              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+              className={`px-6 py-3 rounded text-sm font-medium transition-all pixel-transition ${
                 activeTab === "resolved"
-                  ? "bg-green-500/20 text-green-400 border border-green-500/30"
+                  ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
                   : "text-gray-400 hover:text-white"
               }`}
             >
               Resolved
-              <span className="ml-2 px-2 py-0.5 bg-green-500/20 rounded-full text-xs">
+              <span className="ml-2 px-2 py-0.5 bg-[#5CFFB5]/20 rounded text-xs">
                 {resolvedCount}
               </span>
             </button>
@@ -267,8 +267,8 @@ export default function MarketPage() {
         {activeTab === "pending" && (
           <div className="flex justify-center mb-8">
             <Link
-              href="/?mode=create"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-medium rounded-xl hover:from-pink-600 hover:to-purple-700 transition-all shadow-lg shadow-purple-500/25"
+              href="/create"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#5CFFB5] text-[#050507] font-pixel text-xs rounded pixel-border pixel-transition hover:bg-[#4de8a3] mint-glow"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -281,14 +281,14 @@ export default function MarketPage() {
         {/* Loading State */}
         {loading && (
           <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500" />
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5CFFB5]" />
           </div>
         )}
 
         {/* Error State */}
         {error && (
           <div className="text-center py-20">
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-red-500/20 border border-red-500/30 rounded-xl text-red-400">
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-red-500/20 border-2 border-red-500/30 rounded text-red-400">
               {error}
             </div>
           </div>
@@ -297,12 +297,12 @@ export default function MarketPage() {
         {/* Empty State */}
         {!loading && !error && nfts.length === 0 && (
           <div className="text-center py-20">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/5 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded bg-white/5 border-2 border-[#2a2a2a] flex items-center justify-center pixel-border">
               <svg className="w-10 h-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-white mb-2">
+            <h3 className="font-pixel text-base text-white mb-2">
               No {activeTab === "pending" ? "Pending" : "Resolved"} Markets
             </h3>
             <p className="text-gray-400 mb-6">
@@ -320,46 +320,46 @@ export default function MarketPage() {
               <div
                 key={nft.tokenId}
                 onClick={() => fetchNFTDetail(nft.tokenId)}
-                className="group cursor-pointer bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/50 hover:bg-white/10 transition-all duration-300"
+                className="group cursor-pointer bg-white/5 border-2 border-[#2a2a2a] rounded overflow-hidden hover:border-[#5CFFB5]/50 hover:bg-white/10 transition-all pixel-border mint-glow-hover pixel-transition"
               >
-                <div className={`h-2 bg-gradient-to-r ${getCategoryColor(nft.category)}`} />
+                <div className={`h-1 ${getCategoryColor(nft.category).split(' ')[0]}`} />
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono text-gray-500">#{nft.tokenId}</span>
                     <div className="flex items-center gap-2">
-                      <span className={`px-3 py-1 text-xs font-medium rounded-full bg-gradient-to-r ${getCategoryColor(nft.category)} text-white`}>
+                      <span className={`px-3 py-1 text-xs font-medium rounded border ${getCategoryColor(nft.category)}`}>
                         {nft.category}
                       </span>
                       {nft.status === "Pending" && (
-                        <span className="px-2 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+                        <span className="px-2 py-1 text-xs rounded bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30">
                           Pending
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white mb-3 line-clamp-2 group-hover:text-purple-300 transition-colors">
+                  <h3 className="text-base font-semibold text-white mb-3 line-clamp-2 group-hover:text-[#5CFFB5] transition-colors">
                     {nft.title}
                   </h3>
 
                   {nft.status === "Resolved" ? (
-                    <div className="mb-4 p-3 bg-green-500/10 border border-green-500/20 rounded-xl">
-                      <p className="text-xs text-green-400 mb-1">AI Answer</p>
+                    <div className="mb-4 p-3 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded">
+                      <p className="text-xs text-[#5CFFB5] mb-1">AI Answer</p>
                       <p className="text-sm text-white font-medium truncate">
                         {nft.winningOption}
                       </p>
                     </div>
                   ) : (
-                    <div className="mb-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl">
+                    <div className="mb-4 p-3 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded">
                       {isResolvable(nft.endTime) ? (
                         <>
-                          <p className="text-xs text-green-400 mb-1">Ready to Resolve</p>
-                          <p className="text-sm text-green-300 font-medium">Resolution available now</p>
+                          <p className="text-xs text-[#5CFFB5] mb-1">Ready to Resolve</p>
+                          <p className="text-sm text-[#5CFFB5] font-medium">Resolution available now</p>
                         </>
                       ) : (
                         <>
-                          <p className="text-xs text-yellow-400 mb-1">Time Remaining</p>
+                          <p className="text-xs text-[#A57CFF] mb-1">Time Remaining</p>
                           <p className="text-sm text-white font-medium">{getTimeRemaining(nft.endTime)}</p>
                         </>
                       )}
@@ -373,7 +373,7 @@ export default function MarketPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-purple-400 hover:text-purple-300 flex items-center gap-1"
+                      className="text-[#5CFFB5] hover:text-[#4de8a3] flex items-center gap-1"
                     >
                       Explorer
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -394,14 +394,14 @@ export default function MarketPage() {
             onClick={() => setSelectedNFT(null)}
           >
             <div
-              className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-slate-900 border border-white/10 rounded-2xl shadow-2xl"
+              className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[#0a0a0c] border-2 border-[#2a2a2a] rounded shadow-2xl pixel-border"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header with gradient */}
-              <div className={`h-24 bg-gradient-to-br ${getCategoryColor(selectedNFT.record.category)} relative`}>
+              {/* Header */}
+              <div className="h-16 bg-[#5CFFB5]/10 border-b-2 border-[#2a2a2a] relative">
                 <button
                   onClick={() => setSelectedNFT(null)}
-                  className="absolute top-3 right-3 p-2 bg-black/30 rounded-full text-white/80 hover:text-white hover:bg-black/50 transition-all"
+                  className="absolute top-3 right-3 p-2 bg-black/30 rounded text-white/80 hover:text-white hover:bg-black/50 transition-all"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -410,34 +410,34 @@ export default function MarketPage() {
 
                 {/* Token badge */}
                 <div className="absolute -bottom-5 left-6">
-                  <div className="w-14 h-14 bg-slate-800 border-4 border-slate-900 rounded-xl flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold text-lg">#{selectedNFT.tokenId}</span>
+                  <div className="w-14 h-14 bg-[#050507] border-2 border-[#2a2a2a] rounded flex items-center justify-center shadow-lg">
+                    <span className="text-white font-pixel text-xs">#{selectedNFT.tokenId}</span>
                   </div>
                 </div>
               </div>
 
               {loadingDetail ? (
                 <div className="flex justify-center items-center py-16">
-                  <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-500" />
+                  <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#5CFFB5]" />
                 </div>
               ) : (
                 <div className="p-6 pt-10">
                   {/* Tags */}
                   <div className="flex items-center gap-2 mb-3">
-                    <span className={`px-3 py-1 text-xs font-medium rounded-full bg-gradient-to-r ${getCategoryColor(selectedNFT.record.category)} text-white`}>
+                    <span className={`px-3 py-1 text-xs font-medium rounded border ${getCategoryColor(selectedNFT.record.category)}`}>
                       {selectedNFT.record.category}
                     </span>
-                    <span className={`px-3 py-1 text-xs font-medium rounded-full ${
+                    <span className={`px-3 py-1 text-xs font-medium rounded ${
                       selectedNFT.record.status === "Resolved"
-                        ? "bg-green-500/20 text-green-400"
-                        : "bg-yellow-500/20 text-yellow-400"
+                        ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
+                        : "bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30"
                     }`}>
                       {selectedNFT.record.status}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-xl font-bold text-white mb-4 leading-tight">
+                  <h2 className="text-lg font-bold text-white mb-4 leading-tight">
                     {selectedNFT.record.title}
                   </h2>
 
@@ -460,27 +460,27 @@ export default function MarketPage() {
                   {selectedNFT.record.status === "Resolved" ? (
                     <>
                       {/* Answer Card */}
-                      <div className="mb-4 p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
+                      <div className="mb-4 p-4 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <div className="w-10 h-10 bg-[#5CFFB5]/20 rounded flex items-center justify-center flex-shrink-0">
+                            <svg className="w-5 h-5 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                           </div>
                           <div>
-                            <p className="text-xs text-green-400 mb-1">AI Answer</p>
+                            <p className="text-xs text-[#5CFFB5] mb-1">AI Answer</p>
                             <p className="text-white font-semibold">{selectedNFT.record.winningOption}</p>
                           </div>
                         </div>
                       </div>
 
                       {/* AI Info */}
-                      <div className="mb-4 p-4 bg-white/5 border border-white/10 rounded-xl">
+                      <div className="mb-4 p-4 bg-white/5 border border-[#2a2a2a] rounded">
                         <div className="flex items-center gap-2 mb-3">
-                          <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-4 h-4 text-[#A57CFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                           </svg>
-                          <span className="text-sm text-purple-400 font-medium">AI Oracle</span>
+                          <span className="text-sm text-[#A57CFF] font-medium">AI Oracle</span>
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-sm">
                           <div>
@@ -502,7 +502,7 @@ export default function MarketPage() {
                           </svg>
                           Reasoning
                         </p>
-                        <div className="p-3 bg-white/5 border border-white/10 rounded-lg">
+                        <div className="p-3 bg-white/5 border border-[#2a2a2a] rounded">
                           <p className="text-gray-300 text-sm leading-relaxed">
                             {selectedNFT.record.aiReasoning}
                           </p>
@@ -511,7 +511,7 @@ export default function MarketPage() {
 
                       {/* Verification & Explorer */}
                       <div className="space-y-3">
-                        <div className="p-3 bg-slate-800/50 rounded-lg">
+                        <div className="p-3 bg-[#050507] border border-[#2a2a2a] rounded">
                           <p className="text-xs text-gray-500 mb-1">Verification Hash</p>
                           <p className="text-xs text-gray-400 font-mono truncate">
                             {selectedNFT.record.verificationHash}
@@ -519,7 +519,7 @@ export default function MarketPage() {
                         </div>
                         <Link
                           href={`/preview/${selectedNFT.tokenId}`}
-                          className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-lg text-green-400 hover:text-green-300 hover:from-green-500/20 hover:to-emerald-500/20 transition-all"
+                          className="flex items-center justify-center gap-2 p-3 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded text-[#5CFFB5] hover:bg-[#5CFFB5]/20 transition-all pixel-transition"
                         >
                           <span className="text-sm font-medium">View Full Market</span>
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -530,7 +530,7 @@ export default function MarketPage() {
                           href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
+                          className="flex items-center justify-center gap-2 p-3 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded text-[#A57CFF] hover:bg-[#A57CFF]/20 transition-all pixel-transition"
                         >
                           <span className="text-sm">View on Explorer</span>
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -544,15 +544,15 @@ export default function MarketPage() {
                       {/* Pending State */}
                       <div className="mb-6">
                         {isResolvable(selectedNFT.record.endTime) ? (
-                          <div className="p-6 bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
+                          <div className="p-6 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded">
                             <div className="flex items-center justify-center gap-3 mb-4">
-                              <div className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
-                                <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <div className="w-12 h-12 bg-[#5CFFB5]/20 rounded flex items-center justify-center">
+                                <svg className="w-6 h-6 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                               </div>
                             </div>
-                            <p className="text-center text-green-300 font-medium mb-2">
+                            <p className="text-center text-[#5CFFB5] font-medium mb-2">
                               Ready for Resolution
                             </p>
                             <p className="text-center text-gray-400 text-sm mb-5">
@@ -563,7 +563,7 @@ export default function MarketPage() {
                               <button
                                 onClick={() => handleResolve(selectedNFT.tokenId, selectedNFT.record.title)}
                                 disabled={resolving}
-                                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-xl hover:from-green-400 hover:to-emerald-400 transition-all disabled:opacity-50 shadow-lg shadow-green-500/20"
+                                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-[#5CFFB5] text-[#050507] font-bold rounded hover:bg-[#4de8a3] transition-all disabled:opacity-50 mint-glow pixel-transition"
                               >
                                 {resolving ? (
                                   <>
@@ -579,38 +579,38 @@ export default function MarketPage() {
                                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                                     </svg>
                                     <span>Resolve Now</span>
-                                    <span className="px-2 py-0.5 bg-white/20 rounded text-xs">$0.001</span>
+                                    <span className="px-2 py-0.5 bg-black/20 rounded text-xs">$0.001</span>
                                   </>
                                 )}
                               </button>
                             ) : (
-                              <div className="text-center p-3 bg-white/5 rounded-lg">
+                              <div className="text-center p-3 bg-white/5 rounded border border-[#2a2a2a]">
                                 <p className="text-gray-400 text-sm">Connect wallet to resolve</p>
                               </div>
                             )}
                           </div>
                         ) : (
-                          <div className="p-6 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 rounded-xl">
+                          <div className="p-6 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded">
                             <div className="flex items-center justify-center gap-3 mb-4">
-                              <div className="w-12 h-12 bg-yellow-500/20 rounded-full flex items-center justify-center">
-                                <svg className="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <div className="w-12 h-12 bg-[#A57CFF]/20 rounded flex items-center justify-center">
+                                <svg className="w-6 h-6 text-[#A57CFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                               </div>
                             </div>
-                            <p className="text-center text-yellow-300 font-medium mb-2">
+                            <p className="text-center text-[#A57CFF] font-medium mb-2">
                               Waiting Period
                             </p>
                             <p className="text-center text-gray-400 text-sm mb-4">
                               Resolution will be available after the waiting period ends
                             </p>
-                            <div className="text-center p-4 bg-yellow-500/10 rounded-lg mb-4">
-                              <p className="text-xs text-yellow-400 mb-1">Time Remaining</p>
-                              <p className="text-2xl font-bold text-white">{getTimeRemaining(selectedNFT.record.endTime)}</p>
+                            <div className="text-center p-4 bg-[#A57CFF]/10 rounded border border-[#A57CFF]/20 mb-4">
+                              <p className="text-xs text-[#A57CFF] mb-1">Time Remaining</p>
+                              <p className="font-pixel text-xl text-white">{getTimeRemaining(selectedNFT.record.endTime)}</p>
                             </div>
                             <button
                               disabled
-                              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-600 text-gray-400 font-bold rounded-xl cursor-not-allowed"
+                              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gray-600 text-gray-400 font-bold rounded cursor-not-allowed"
                             >
                               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -623,13 +623,13 @@ export default function MarketPage() {
 
                       {/* Resolution info & Explorer link */}
                       <div className="space-y-3">
-                        <div className="p-3 bg-slate-800/50 rounded-lg flex items-center justify-between">
+                        <div className="p-3 bg-[#050507] border border-[#2a2a2a] rounded flex items-center justify-between">
                           <span className="text-xs text-gray-500">Resolution Available</span>
                           <span className="text-sm text-white">{formatDate(selectedNFT.record.endTime)}</span>
                         </div>
                         <Link
                           href={`/preview/${selectedNFT.tokenId}`}
-                          className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-lg text-green-400 hover:text-green-300 hover:from-green-500/20 hover:to-emerald-500/20 transition-all"
+                          className="flex items-center justify-center gap-2 p-3 bg-[#5CFFB5]/10 border border-[#5CFFB5]/20 rounded text-[#5CFFB5] hover:bg-[#5CFFB5]/20 transition-all pixel-transition"
                         >
                           <span className="text-sm font-medium">View Full Market</span>
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -640,7 +640,7 @@ export default function MarketPage() {
                           href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 p-3 bg-purple-500/10 border border-purple-500/20 rounded-lg text-purple-400 hover:text-purple-300 hover:bg-purple-500/20 transition-all"
+                          className="flex items-center justify-center gap-2 p-3 bg-[#A57CFF]/10 border border-[#A57CFF]/20 rounded text-[#A57CFF] hover:bg-[#A57CFF]/20 transition-all pixel-transition"
                         >
                           <span className="text-sm">View on Explorer</span>
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -656,6 +656,8 @@ export default function MarketPage() {
           </div>
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }

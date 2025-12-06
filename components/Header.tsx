@@ -19,7 +19,7 @@ export function Header() {
   const isCorrectNetwork = chain?.id === avalancheFuji.id;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-900/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b-2 border-[#2a2a2a] bg-[#050507]/95 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
         {/* Logo */}
         <div className="flex items-center gap-6">
@@ -30,8 +30,8 @@ export function Header() {
               className="h-10 w-auto"
             />
             <div>
-              <h1 className="text-xl font-bold text-white">QueryMint</h1>
-              <p className="text-xs text-gray-400">Prediction Market Maker</p>
+              <h1 className="font-pixel text-sm text-white">QueryMint</h1>
+              <p className="text-[10px] text-[#5CFFB5]">Prediction Market Maker</p>
             </div>
           </Link>
 
@@ -39,20 +39,20 @@ export function Header() {
           <nav className="hidden sm:flex items-center gap-1 ml-4">
             <Link
               href="/create"
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-4 py-2 rounded text-xs font-medium transition-colors pixel-transition ${
                 pathname === "/create"
-                  ? "bg-white/10 text-white"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
+                  : "text-gray-400 hover:text-[#5CFFB5] hover:bg-white/5"
               }`}
             >
               Create
             </Link>
             <Link
               href="/market"
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-4 py-2 rounded text-xs font-medium transition-colors pixel-transition ${
                 pathname === "/market"
-                  ? "bg-white/10 text-white"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
+                  : "text-gray-400 hover:text-[#5CFFB5] hover:bg-white/5"
               }`}
             >
               Market
@@ -64,16 +64,16 @@ export function Header() {
         <div className="flex items-center gap-4">
           {/* Network Badge - only show after hydration */}
           {mounted && isConnected && (
-            <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 border rounded-full ${
+            <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 border rounded ${
               isCorrectNetwork
-                ? "bg-green-500/10 border-green-500/20"
-                : "bg-yellow-500/10 border-yellow-500/20"
+                ? "bg-[#5CFFB5]/10 border-[#5CFFB5]/30"
+                : "bg-yellow-500/10 border-yellow-500/30"
             }`}>
               <div className={`w-2 h-2 rounded-full ${
-                isCorrectNetwork ? "bg-green-500 animate-pulse" : "bg-yellow-500"
+                isCorrectNetwork ? "bg-[#5CFFB5] animate-pulse" : "bg-yellow-500"
               }`} />
-              <span className={`text-xs font-medium ${
-                isCorrectNetwork ? "text-green-400" : "text-yellow-400"
+              <span className={`text-[10px] font-medium ${
+                isCorrectNetwork ? "text-[#5CFFB5]" : "text-yellow-400"
               }`}>
                 {chain?.name || "Wrong Network"}
               </span>
@@ -81,17 +81,17 @@ export function Header() {
           )}
 
           {mounted && !isConnected && (
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-[#2a2a2a] rounded">
               <div className="w-2 h-2 bg-gray-500 rounded-full" />
-              <span className="text-xs text-gray-400 font-medium">Fuji Testnet</span>
+              <span className="text-[10px] text-gray-400 font-medium">Fuji Testnet</span>
             </div>
           )}
 
           {/* Placeholder for SSR */}
           {!mounted && (
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-[#2a2a2a] rounded">
               <div className="w-2 h-2 bg-gray-500 rounded-full" />
-              <span className="text-xs text-gray-400 font-medium">Fuji Testnet</span>
+              <span className="text-[10px] text-gray-400 font-medium">Fuji Testnet</span>
             </div>
           )}
 

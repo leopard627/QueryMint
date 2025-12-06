@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { Header } from "@/components";
+import { Header, Footer } from "@/components";
 
 interface NFTDetail {
   tokenId: number;
@@ -223,14 +223,14 @@ export default function PreviewPage() {
 
   const getCategoryColor = (category: string) => {
     const colors: Record<string, string> = {
-      Crypto: "bg-orange-500/20 text-orange-400",
-      Sports: "bg-green-500/20 text-green-400",
-      Politics: "bg-blue-500/20 text-blue-400",
-      Entertainment: "bg-pink-500/20 text-pink-400",
-      Technology: "bg-cyan-500/20 text-cyan-400",
-      Science: "bg-purple-500/20 text-purple-400",
-      Finance: "bg-emerald-500/20 text-emerald-400",
-      General: "bg-gray-500/20 text-gray-400",
+      Crypto: "bg-orange-500/20 text-orange-400 border-orange-500/30",
+      Sports: "bg-green-500/20 text-green-400 border-green-500/30",
+      Politics: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+      Entertainment: "bg-pink-500/20 text-pink-400 border-pink-500/30",
+      Technology: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+      Science: "bg-[#A57CFF]/20 text-[#A57CFF] border-[#A57CFF]/30",
+      Finance: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+      General: "bg-gray-500/20 text-gray-400 border-gray-500/30",
     };
     return colors[category] || colors.General;
   };
@@ -281,7 +281,7 @@ export default function PreviewPage() {
           <polyline
             points={points}
             fill="none"
-            stroke="#22c55e"
+            stroke="#5CFFB5"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -292,20 +292,20 @@ export default function PreviewPage() {
             cx={width - padding}
             cy={padding + (1 - currentValue / 100) * chartHeight}
             r="6"
-            fill="#22c55e"
+            fill="#5CFFB5"
           />
 
           {/* Gradient definition */}
           <defs>
             <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#22c55e" />
-              <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+              <stop offset="0%" stopColor="#5CFFB5" />
+              <stop offset="100%" stopColor="#5CFFB5" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
 
         {/* Current price label */}
-        <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-lg text-sm font-bold">
+        <div className="absolute top-4 right-4 bg-[#5CFFB5] text-[#050507] px-3 py-1 rounded text-sm font-bold">
           {currentValue}% Yes
         </div>
       </div>
@@ -314,10 +314,10 @@ export default function PreviewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d]">
+      <div className="min-h-screen bg-[#050507] noise-bg">
         <Header />
         <div className="flex items-center justify-center py-32">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500" />
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5CFFB5]" />
         </div>
       </div>
     );
@@ -325,13 +325,13 @@ export default function PreviewPage() {
 
   if (error || !nft) {
     return (
-      <div className="min-h-screen bg-[#0d0d0d]">
+      <div className="min-h-screen bg-[#050507] noise-bg">
         <Header />
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="text-center py-20">
-            <h2 className="text-2xl font-bold text-white mb-4">Market Not Found</h2>
+            <h2 className="font-pixel text-xl text-white mb-4">Market Not Found</h2>
             <p className="text-gray-400 mb-6">{error}</p>
-            <Link href="/market" className="text-green-400 hover:text-green-300">
+            <Link href="/market" className="text-[#5CFFB5] hover:text-[#4de8a3]">
               Back to Markets
             </Link>
           </div>
@@ -346,13 +346,13 @@ export default function PreviewPage() {
   const isResolved = record.statusCode === 1;
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d]">
+    <div className="min-h-screen bg-[#050507] flex flex-col noise-bg">
       <Header />
 
-      <main className="max-w-6xl mx-auto px-6 py-8">
+      <main className="flex-1 max-w-6xl mx-auto px-6 py-8 w-full relative z-10">
         {/* Breadcrumb */}
         <div className="mb-6">
-          <Link href="/market" className="text-gray-500 hover:text-white text-sm flex items-center gap-2">
+          <Link href="/market" className="text-gray-500 hover:text-[#5CFFB5] text-sm flex items-center gap-2 pixel-transition">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
@@ -364,18 +364,18 @@ export default function PreviewPage() {
           {/* Left - Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Market Header */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${getCategoryColor(record.category)}`}>
+                  <span className={`px-3 py-1 rounded text-xs font-medium border ${getCategoryColor(record.category)}`}>
                     {record.category}
                   </span>
                   {isResolved ? (
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400">
+                    <span className="px-3 py-1 rounded text-xs font-medium bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30">
                       Resolved
                     </span>
                   ) : (
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-400">
+                    <span className="px-3 py-1 rounded text-xs font-medium bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30">
                       {getTimeRemaining(record.endTime)}
                     </span>
                   )}
@@ -383,7 +383,7 @@ export default function PreviewPage() {
                 <span className="text-gray-500 text-sm font-mono">#{tokenId}</span>
               </div>
 
-              <h1 className="text-2xl font-bold text-white mb-4 leading-tight">
+              <h1 className="text-xl font-bold text-white mb-4 leading-tight">
                 {record.title}
               </h1>
 
@@ -404,7 +404,7 @@ export default function PreviewPage() {
             </div>
 
             {/* Chart */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-semibold">Price History</h2>
                 <div className="flex gap-2">
@@ -412,9 +412,9 @@ export default function PreviewPage() {
                     <button
                       key={period}
                       onClick={() => setChartPeriod(period)}
-                      className={`px-3 py-1 rounded-lg text-xs transition-all ${
+                      className={`px-3 py-1 rounded text-xs transition-all pixel-transition ${
                         chartPeriod === period
-                          ? "bg-white/10 text-white"
+                          ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
                           : "text-gray-500 hover:text-white hover:bg-white/5"
                       }`}
                     >
@@ -428,20 +428,20 @@ export default function PreviewPage() {
 
             {/* Resolution Result */}
             {isResolved && (
-              <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-green-500/20">
+              <div className="bg-white/5 rounded border-2 border-[#5CFFB5]/30 p-6 pixel-border">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center">
-                    <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-10 h-10 bg-[#5CFFB5]/20 rounded flex items-center justify-center">
+                    <svg className="w-5 h-5 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-green-400 text-sm">Resolved by AI Oracle</p>
-                    <p className="text-xl font-bold text-white">{record.winningOption}</p>
+                    <p className="text-[#5CFFB5] text-sm">Resolved by AI Oracle</p>
+                    <p className="text-lg font-bold text-white">{record.winningOption}</p>
                   </div>
                 </div>
                 {record.aiReasoning && (
-                  <div className="p-4 bg-black/30 rounded-xl mt-4">
+                  <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a] mt-4">
                     <p className="text-xs text-gray-500 mb-2">AI Reasoning</p>
                     <p className="text-gray-300 text-sm leading-relaxed">{record.aiReasoning}</p>
                   </div>
@@ -450,14 +450,14 @@ export default function PreviewPage() {
             )}
 
             {/* AI Oracle Info */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <h2 className="text-white font-semibold mb-4">Resolution Info</h2>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-black/30 rounded-xl">
+                <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
                   <p className="text-xs text-gray-500 mb-1">AI Provider</p>
                   <p className="text-white font-medium">{record.aiProvider}</p>
                 </div>
-                <div className="p-4 bg-black/30 rounded-xl">
+                <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
                   <p className="text-xs text-gray-500 mb-1">Model</p>
                   <p className="text-white text-sm">{record.aiModel}</p>
                 </div>
@@ -465,16 +465,16 @@ export default function PreviewPage() {
             </div>
 
             {/* Activity Feed */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <h2 className="text-white font-semibold mb-4">Recent Activity</h2>
               <div className="space-y-3">
                 {generateActivity(record.title).map((activity, i) => (
-                  <div key={i} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+                  <div key={i} className="flex items-center justify-between py-2 border-b border-[#2a2a2a] last:border-0">
                     <div className="flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                        activity.type === "buy" ? "bg-green-500/20" : "bg-red-500/20"
+                      <div className={`w-8 h-8 rounded flex items-center justify-center ${
+                        activity.type === "buy" ? "bg-[#5CFFB5]/20" : "bg-red-500/20"
                       }`}>
-                        <svg className={`w-4 h-4 ${activity.type === "buy" ? "text-green-400" : "text-red-400"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className={`w-4 h-4 ${activity.type === "buy" ? "text-[#5CFFB5]" : "text-red-400"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={activity.type === "buy" ? "M5 10l7-7m0 0l7 7m-7-7v18" : "M19 14l-7 7m0 0l-7-7m7 7V3"} />
                         </svg>
                       </div>
@@ -482,7 +482,7 @@ export default function PreviewPage() {
                         <p className="text-white text-sm">
                           <span className="text-gray-400">{activity.user}</span>
                           {" "}{activity.type === "buy" ? "bought" : "sold"}{" "}
-                          <span className={activity.option === "Yes" ? "text-green-400" : "text-red-400"}>{activity.option}</span>
+                          <span className={activity.option === "Yes" ? "text-[#5CFFB5]" : "text-red-400"}>{activity.option}</span>
                         </p>
                         <p className="text-gray-500 text-xs">{activity.time}</p>
                       </div>
@@ -494,49 +494,49 @@ export default function PreviewPage() {
             </div>
 
             {/* Comments */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-semibold">Comments ({getComments(record.category).length})</h2>
               </div>
               <div className="space-y-4">
                 {getComments(record.category).map((comment, i) => (
-                  <div key={i} className="p-4 bg-black/30 rounded-xl">
+                  <div key={i} className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-gray-400 text-sm font-mono">{comment.user}</span>
                       <span className="text-gray-600 text-xs">{comment.time}</span>
                     </div>
                     <p className="text-white text-sm mb-3">{comment.text}</p>
                     <div className="flex items-center gap-4">
-                      <button className="flex items-center gap-1 text-gray-500 hover:text-white text-xs">
+                      <button className="flex items-center gap-1 text-gray-500 hover:text-[#5CFFB5] text-xs">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                         </svg>
                         {comment.likes}
                       </button>
-                      <button className="text-gray-500 hover:text-white text-xs">Reply</button>
+                      <button className="text-gray-500 hover:text-[#5CFFB5] text-xs">Reply</button>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-4 pt-4 border-t border-white/5">
+              <div className="mt-4 pt-4 border-t border-[#2a2a2a]">
                 <input
                   type="text"
                   placeholder="Add a comment..."
-                  className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-green-500"
+                  className="w-full px-4 py-3 bg-[#050507] border-2 border-[#2a2a2a] rounded text-white text-sm focus:outline-none focus:border-[#5CFFB5]"
                 />
               </div>
             </div>
 
             {/* Related Markets */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <h2 className="text-white font-semibold mb-4">Related Markets</h2>
               <div className="space-y-3">
                 {getRelatedMarkets(record.category).map((market, i) => (
-                  <div key={i} className="p-4 bg-black/30 rounded-xl hover:bg-black/50 transition-all cursor-pointer">
+                  <div key={i} className="p-4 bg-[#050507] rounded border border-[#2a2a2a] hover:border-[#5CFFB5]/30 transition-all cursor-pointer mint-glow-hover pixel-transition">
                     <p className="text-white text-sm mb-2 line-clamp-1">{market.title}</p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="text-green-400 font-bold">{market.probability}%</span>
+                        <span className="text-[#5CFFB5] font-bold">{market.probability}%</span>
                         <span className="text-gray-500 text-xs">Yes</span>
                       </div>
                       <span className="text-gray-500 text-xs">${(market.volume / 1000).toFixed(0)}k Vol</span>
@@ -550,11 +550,11 @@ export default function PreviewPage() {
           {/* Right - Trading Panel */}
           <div className="space-y-6">
             {/* Trading Card */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5 sticky top-6">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border sticky top-6">
               {isResolved ? (
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-green-500/20 rounded-full flex items-center justify-center">
-                    <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-[#5CFFB5]/20 rounded flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
@@ -567,26 +567,26 @@ export default function PreviewPage() {
                   <div className="grid grid-cols-2 gap-3 mb-6">
                     <button
                       onClick={() => setSelectedOption("yes")}
-                      className={`p-4 rounded-xl border-2 transition-all ${
+                      className={`p-4 rounded border-2 transition-all pixel-transition ${
                         selectedOption === "yes"
-                          ? "border-green-500 bg-green-500/10"
-                          : "border-white/10 hover:border-green-500/50"
+                          ? "border-[#5CFFB5] bg-[#5CFFB5]/10"
+                          : "border-[#2a2a2a] hover:border-[#5CFFB5]/50"
                       }`}
                     >
-                      <p className={`text-2xl font-bold ${selectedOption === "yes" ? "text-green-400" : "text-white"}`}>
+                      <p className={`font-pixel text-lg ${selectedOption === "yes" ? "text-[#5CFFB5]" : "text-white"}`}>
                         {currentPrice}%
                       </p>
                       <p className="text-sm text-gray-400">Yes</p>
                     </button>
                     <button
                       onClick={() => setSelectedOption("no")}
-                      className={`p-4 rounded-xl border-2 transition-all ${
+                      className={`p-4 rounded border-2 transition-all pixel-transition ${
                         selectedOption === "no"
                           ? "border-red-500 bg-red-500/10"
-                          : "border-white/10 hover:border-red-500/50"
+                          : "border-[#2a2a2a] hover:border-red-500/50"
                       }`}
                     >
-                      <p className={`text-2xl font-bold ${selectedOption === "no" ? "text-red-400" : "text-white"}`}>
+                      <p className={`font-pixel text-lg ${selectedOption === "no" ? "text-red-400" : "text-white"}`}>
                         {100 - currentPrice}%
                       </p>
                       <p className="text-sm text-gray-400">No</p>
@@ -600,7 +600,7 @@ export default function PreviewPage() {
                       <input
                         type="text"
                         placeholder="0.00"
-                        className="w-full px-4 py-3 bg-black/30 border border-white/10 rounded-xl text-white text-lg focus:outline-none focus:border-green-500"
+                        className="w-full px-4 py-3 bg-[#050507] border-2 border-[#2a2a2a] rounded text-white text-lg focus:outline-none focus:border-[#5CFFB5]"
                       />
                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500">USDC</span>
                     </div>
@@ -611,7 +611,7 @@ export default function PreviewPage() {
                     {["$10", "$25", "$50", "$100"].map((amount) => (
                       <button
                         key={amount}
-                        className="py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm text-gray-400 hover:text-white transition-all"
+                        className="py-2 bg-white/5 hover:bg-[#5CFFB5]/10 rounded border border-[#2a2a2a] text-sm text-gray-400 hover:text-[#5CFFB5] transition-all pixel-transition"
                       >
                         {amount}
                       </button>
@@ -619,7 +619,7 @@ export default function PreviewPage() {
                   </div>
 
                   {/* Potential Return */}
-                  <div className="p-4 bg-black/30 rounded-xl mb-4">
+                  <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a] mb-4">
                     <div className="flex justify-between text-sm mb-2">
                       <span className="text-gray-500">Avg Price</span>
                       <span className="text-white">{selectedOption === "yes" ? currentPrice : 100 - currentPrice}%</span>
@@ -630,16 +630,16 @@ export default function PreviewPage() {
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Potential Return</span>
-                      <span className="text-green-400">$0.00 (0%)</span>
+                      <span className="text-[#5CFFB5]">$0.00 (0%)</span>
                     </div>
                   </div>
 
                   {/* Buy Button */}
                   <button
-                    className={`w-full py-4 rounded-xl font-bold text-white transition-all ${
+                    className={`w-full py-4 rounded font-bold transition-all pixel-transition ${
                       selectedOption === "yes"
-                        ? "bg-green-500 hover:bg-green-400"
-                        : "bg-red-500 hover:bg-red-400"
+                        ? "bg-[#5CFFB5] text-[#050507] hover:bg-[#4de8a3] mint-glow"
+                        : "bg-red-500 text-white hover:bg-red-400"
                     }`}
                   >
                     Buy {selectedOption === "yes" ? "Yes" : "No"}
@@ -649,7 +649,7 @@ export default function PreviewPage() {
             </div>
 
             {/* Market Stats */}
-            <div className="bg-[#1a1a1a] rounded-2xl p-6 border border-white/5">
+            <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-6 pixel-border">
               <h3 className="text-white font-semibold mb-4">Market Stats</h3>
               <div className="space-y-3">
                 <div className="flex justify-between">
@@ -672,7 +672,7 @@ export default function PreviewPage() {
               href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${tokenId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 p-4 bg-[#1a1a1a] rounded-2xl border border-white/5 text-gray-400 hover:text-white hover:border-white/20 transition-all"
+              className="flex items-center justify-center gap-2 p-4 bg-white/5 rounded border-2 border-[#2a2a2a] text-gray-400 hover:text-[#5CFFB5] hover:border-[#5CFFB5]/30 transition-all pixel-border pixel-transition"
             >
               <span className="text-sm">View on Explorer</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -682,6 +682,8 @@ export default function PreviewPage() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

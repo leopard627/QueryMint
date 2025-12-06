@@ -2,31 +2,33 @@
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-slate-900/50">
+    <footer className="border-t-2 border-[#2a2a2a] bg-[#050507]">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           {/* Left - Branding */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">Q</span>
-            </div>
+            <img
+              src="https://s3.ap-northeast-2.amazonaws.com/alpsoft.io/manual/query-mint.png"
+              alt="QueryMint"
+              className="h-8 w-auto"
+            />
             <div>
-              <p className="text-sm font-medium text-white">QueryMint</p>
-              <p className="text-xs text-gray-500">Built for Avalanche Hackathon</p>
+              <p className="font-pixel text-xs text-white">QueryMint</p>
+              <p className="text-[10px] text-gray-500">Built for Avalanche Hackathon</p>
             </div>
           </div>
 
           {/* Center - Tech Stack */}
           <div className="flex items-center gap-2 text-xs">
-            <span className="px-2 py-1 bg-purple-500/10 text-purple-400 rounded-md border border-purple-500/20">
+            <span className="px-2 py-1 bg-[#5CFFB5]/10 text-[#5CFFB5] rounded border border-[#5CFFB5]/20 pixel-transition hover:bg-[#5CFFB5]/20">
               x402
             </span>
             <span className="text-gray-600">+</span>
-            <span className="px-2 py-1 bg-pink-500/10 text-pink-400 rounded-md border border-pink-500/20">
+            <span className="px-2 py-1 bg-[#A57CFF]/10 text-[#A57CFF] rounded border border-[#A57CFF]/20 pixel-transition hover:bg-[#A57CFF]/20">
               Flock.io
             </span>
             <span className="text-gray-600">+</span>
-            <span className="px-2 py-1 bg-red-500/10 text-red-400 rounded-md border border-red-500/20">
+            <span className="px-2 py-1 bg-red-500/10 text-red-400 rounded border border-red-500/20 pixel-transition hover:bg-red-500/20">
               Avalanche
             </span>
           </div>
@@ -37,7 +39,7 @@ export function Footer() {
               href="https://testnet.snowscan.xyz"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="hover:text-[#5CFFB5] transition-colors"
             >
               Explorer
             </a>
@@ -45,7 +47,7 @@ export function Footer() {
               href="https://faucet.avax.network/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="hover:text-[#5CFFB5] transition-colors"
             >
               Faucet
             </a>
@@ -53,7 +55,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-6 pt-4 border-t border-white/5 text-center text-xs text-gray-600">
+        <div className="mt-6 pt-4 border-t border-[#2a2a2a] text-center text-[10px] text-gray-600">
           2025 QueryMint. Powered by Qwen3-30B AI Oracle.
         </div>
       </div>

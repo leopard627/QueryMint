@@ -366,17 +366,17 @@ export default function CreatePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#050507] flex flex-col noise-bg">
       <Header />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
+      <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full relative z-10">
         {/* Hero */}
         <div className="text-center mb-8">
-          <h2 className="text-4xl font-bold text-white mb-4">
+          <h2 className="font-pixel text-2xl md:text-3xl text-white mb-4 leading-relaxed">
             {mode === "instant" ? (
-              <>Pay. Query. <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Mint.</span></>
+              <>Pay. Query. <span className="text-[#A57CFF]">Mint.</span></>
             ) : (
-              <>Create. Predict. <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-500">Resolve.</span></>
+              <>Create. Predict. <span className="text-[#5CFFB5]">Resolve.</span></>
             )}
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
@@ -388,13 +388,13 @@ export default function CreatePage() {
 
         {/* Mode Toggle */}
         <div className="flex justify-center mb-8">
-          <div className="inline-flex bg-white/5 border border-white/10 rounded-xl p-1">
+          <div className="inline-flex bg-white/5 border-2 border-[#2a2a2a] rounded p-1">
             <button
               type="button"
               onClick={() => { setMode("instant"); setError(null); setResult(null); setCreateResult(null); }}
-              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+              className={`px-6 py-3 rounded text-sm font-medium transition-all pixel-transition ${
                 mode === "instant"
-                  ? "bg-purple-500/20 text-purple-400 border border-purple-500/30"
+                  ? "bg-[#A57CFF]/20 text-[#A57CFF] border border-[#A57CFF]/30"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -404,9 +404,9 @@ export default function CreatePage() {
             <button
               type="button"
               onClick={() => { setMode("create"); setError(null); setResult(null); setCreateResult(null); }}
-              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+              className={`px-6 py-3 rounded text-sm font-medium transition-all pixel-transition ${
                 mode === "create"
-                  ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+                  ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -417,7 +417,7 @@ export default function CreatePage() {
         </div>
 
         {/* Query Form */}
-        <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-8 mb-8">
+        <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-8 mb-8 pixel-border">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -427,7 +427,7 @@ export default function CreatePage() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="e.g., Did Bitcoin exist before 2010?"
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                className="w-full px-4 py-3 bg-white/5 border-2 border-[#2a2a2a] rounded text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#5CFFB5] focus:border-[#5CFFB5] resize-none"
                 rows={3}
               />
             </div>
@@ -439,10 +439,10 @@ export default function CreatePage() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full px-4 py-3 bg-white/5 border-2 border-[#2a2a2a] rounded text-white focus:outline-none focus:ring-2 focus:ring-[#5CFFB5] focus:border-[#5CFFB5]"
               >
                 {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-slate-800">
+                  <option key={cat} value={cat} className="bg-[#050507]">
                     {cat}
                   </option>
                 ))}
@@ -461,10 +461,10 @@ export default function CreatePage() {
                       key={period.value}
                       type="button"
                       onClick={() => setResolutionPeriod(period.value)}
-                      className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                      className={`px-3 py-2.5 rounded text-sm font-medium transition-all pixel-transition ${
                         resolutionPeriod === period.value
-                          ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
-                          : "bg-white/5 text-gray-400 border border-white/10 hover:border-yellow-500/30 hover:text-yellow-400"
+                          ? "bg-[#5CFFB5]/20 text-[#5CFFB5] border border-[#5CFFB5]/30"
+                          : "bg-white/5 text-gray-400 border border-[#2a2a2a] hover:border-[#5CFFB5]/30 hover:text-[#5CFFB5]"
                       }`}
                     >
                       {period.label}
@@ -489,13 +489,13 @@ export default function CreatePage() {
                       value={option}
                       onChange={(e) => updateOption(index, e.target.value)}
                       placeholder={`Option ${index + 1}`}
-                      className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      className="flex-1 px-4 py-3 bg-white/5 border-2 border-[#2a2a2a] rounded text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#5CFFB5] focus:border-[#5CFFB5]"
                     />
                     {options.length > 2 && (
                       <button
                         type="button"
                         onClick={() => removeOption(index)}
-                        className="px-4 py-3 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-xl transition-colors"
+                        className="px-4 py-3 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded transition-colors"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -509,7 +509,7 @@ export default function CreatePage() {
                 <button
                   type="button"
                   onClick={addOption}
-                  className="mt-3 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+                  className="mt-3 text-sm text-[#5CFFB5] hover:text-[#4de8a3] transition-colors"
                 >
                   + Add Option
                 </button>
@@ -517,7 +517,7 @@ export default function CreatePage() {
             </div>
 
             {error && (
-              <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm flex items-center gap-2">
+              <div className="p-4 bg-red-500/10 border-2 border-red-500/20 rounded text-red-400 text-sm flex items-center gap-2">
                 <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -526,8 +526,8 @@ export default function CreatePage() {
             )}
 
             {paymentRequired && (
-              <div className="p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-                <div className="flex items-center gap-2 text-blue-400 mb-2">
+              <div className="p-4 bg-[#5CFFB5]/10 border-2 border-[#5CFFB5]/20 rounded">
+                <div className="flex items-center gap-2 text-[#5CFFB5] mb-2">
                   <svg className="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -542,10 +542,10 @@ export default function CreatePage() {
             <button
               type="submit"
               disabled={!mounted || isLoading || !isConnected}
-              className={`w-full py-4 text-white font-medium rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-lg ${
+              className={`w-full py-4 font-medium rounded disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 pixel-transition ${
                 mode === "instant"
-                  ? "bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-purple-500/25"
-                  : "bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 shadow-orange-500/25"
+                  ? "bg-[#A57CFF] text-[#050507] hover:bg-[#9366e8] mint-glow"
+                  : "bg-[#5CFFB5] text-[#050507] hover:bg-[#4de8a3] mint-glow"
               }`}
             >
               {!mounted ? (
@@ -579,7 +579,7 @@ export default function CreatePage() {
 
             <p className="text-center text-xs text-gray-500">
               {mode === "instant" ? (
-                <>Powered by <span className="text-purple-400">x402</span> payment protocol</>
+                <>Powered by <span className="text-[#5CFFB5]">x402</span> payment protocol</>
               ) : (
                 <>Pay {QUERY_PRICE} to create market NFT on Avalanche</>
               )}
@@ -589,27 +589,27 @@ export default function CreatePage() {
 
         {/* Result Display */}
         {result && (
-          <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-8 mb-8">
+          <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-8 mb-8 pixel-border">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-[#5CFFB5]/20 rounded flex items-center justify-center">
+                <svg className="w-6 h-6 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Query Resolved!</h3>
+                <h3 className="font-pixel text-sm text-white">Query Resolved!</h3>
                 <p className="text-sm text-gray-400">x402 payment verified, AI Oracle answered</p>
               </div>
             </div>
 
-            <div className="mb-6 p-4 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl border border-purple-500/20">
+            <div className="mb-6 p-4 bg-[#A57CFF]/10 rounded border border-[#A57CFF]/20">
               <div className="text-sm text-gray-400 mb-1">Answer</div>
               <div className="text-2xl font-bold text-white">{result.result.answer}</div>
               <div className="mt-2 flex items-center gap-2">
                 <span className="text-sm text-gray-400">Confidence:</span>
                 <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+                    className="h-full bg-[#5CFFB5] rounded-full"
                     style={{ width: `${result.result.confidence}%` }}
                   />
                 </div>
@@ -623,17 +623,17 @@ export default function CreatePage() {
             </div>
 
             {result.nft && (
-              <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+              <div className="p-4 bg-white/5 rounded border border-[#2a2a2a]">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <div className="text-sm text-gray-400">NFT Minted</div>
-                    <div className="text-lg font-bold text-white">QueryMint #{result.nft.tokenId}</div>
+                    <div className="font-pixel text-sm text-white">QueryMint #{result.nft.tokenId}</div>
                   </div>
                   <a
                     href={result.nft.explorerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 bg-purple-500/20 text-purple-300 text-sm rounded-lg hover:bg-purple-500/30 transition-colors"
+                    className="px-4 py-2 bg-[#5CFFB5]/20 text-[#5CFFB5] text-sm rounded hover:bg-[#5CFFB5]/30 transition-colors"
                   >
                     View on Explorer
                   </a>
@@ -653,32 +653,32 @@ export default function CreatePage() {
 
         {/* Create Market Result */}
         {createResult && (
-          <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-8 mb-8">
+          <div className="bg-white/5 rounded border-2 border-[#2a2a2a] p-8 mb-8 pixel-border">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-[#5CFFB5]/20 rounded flex items-center justify-center">
+                <svg className="w-6 h-6 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Market Created!</h3>
+                <h3 className="font-pixel text-sm text-white">Market Created!</h3>
                 <p className="text-sm text-gray-400">Pending NFT minted on Avalanche</p>
               </div>
             </div>
 
-            <div className="mb-6 p-4 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-xl border border-yellow-500/20">
+            <div className="mb-6 p-4 bg-[#5CFFB5]/10 rounded border border-[#5CFFB5]/20">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-sm text-gray-400 mb-1">Token ID</p>
-                  <p className="text-2xl font-bold text-white">#{createResult.tokenId}</p>
+                  <p className="font-pixel text-xl text-white">#{createResult.tokenId}</p>
                 </div>
-                <div className="px-4 py-2 bg-yellow-500/20 text-yellow-400 text-sm font-medium rounded-lg border border-yellow-500/30">
+                <div className="px-4 py-2 bg-[#A57CFF]/20 text-[#A57CFF] text-sm font-medium rounded border border-[#A57CFF]/30">
                   Pending Resolution
                 </div>
               </div>
-              <div className="pt-3 border-t border-yellow-500/20">
+              <div className="pt-3 border-t border-[#5CFFB5]/20">
                 <div className="flex items-center gap-2 text-sm">
-                  <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[#5CFFB5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <span className="text-gray-400">Resolution available:</span>
@@ -689,7 +689,7 @@ export default function CreatePage() {
               </div>
             </div>
 
-            <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+            <div className="p-4 bg-white/5 rounded border border-[#2a2a2a]">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs text-gray-400">Transaction Hash</p>
@@ -699,20 +699,20 @@ export default function CreatePage() {
                   href={createResult.explorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 bg-yellow-500/20 text-yellow-300 text-sm rounded-lg hover:bg-yellow-500/30 transition-colors"
+                  className="px-4 py-2 bg-[#5CFFB5]/20 text-[#5CFFB5] text-sm rounded hover:bg-[#5CFFB5]/30 transition-colors"
                 >
                   View on Explorer
                 </a>
               </div>
             </div>
 
-            <div className="mt-6 p-4 bg-purple-500/10 rounded-xl border border-purple-500/20 text-center">
-              <p className="text-purple-300 text-sm mb-3">
+            <div className="mt-6 p-4 bg-[#A57CFF]/10 rounded border border-[#A57CFF]/20 text-center">
+              <p className="text-[#A57CFF] text-sm mb-3">
                 Anyone can resolve this market by paying {QUERY_PRICE}
               </p>
               <a
                 href="/market"
-                className="inline-flex items-center gap-2 px-6 py-2 bg-purple-500/20 text-purple-300 rounded-lg hover:bg-purple-500/30 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2 bg-[#A57CFF]/20 text-[#A57CFF] rounded hover:bg-[#A57CFF]/30 transition-colors pixel-transition"
               >
                 Go to Market
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -726,17 +726,22 @@ export default function CreatePage() {
         {/* Flow Cards */}
         <div className="grid md:grid-cols-4 gap-4">
           {[
-            { num: 1, title: "x402 Pay", desc: "Pay 0.001 USDC via x402", color: "blue" },
-            { num: 2, title: "AI Oracle", desc: "Flock.io Qwen AI analyzes", color: "pink" },
-            { num: 3, title: "Query", desc: "Get verified answer", color: "purple" },
-            { num: 4, title: "NFT Mint", desc: "Recorded on Avalanche", color: "green" },
+            { num: "01", title: "x402 Pay", desc: "Pay 0.001 USDC via x402", color: "#A57CFF" },
+            { num: "02", title: "AI Oracle", desc: "Flock.io Qwen AI analyzes", color: "#5CFFB5" },
+            { num: "03", title: "Query", desc: "Get verified answer", color: "#5CFFB5" },
+            { num: "04", title: "NFT Mint", desc: "Recorded on Avalanche", color: "#A57CFF" },
           ].map((step) => (
-            <div key={step.num} className="bg-white/5 backdrop-blur-md rounded-xl border border-white/10 p-5">
-              <div className={`w-10 h-10 bg-${step.color}-500/20 rounded-lg flex items-center justify-center mb-3`}>
-                <span className={`text-${step.color}-400 font-bold`}>{step.num}</span>
+            <div key={step.num} className="relative bg-white/5 border-2 border-[#2a2a2a] rounded p-5 pixel-border mint-glow-hover pixel-transition">
+              <div
+                className="absolute -top-3 -left-3 w-10 h-10 rounded flex items-center justify-center font-pixel text-xs text-[#050507]"
+                style={{ backgroundColor: step.color }}
+              >
+                {step.num}
               </div>
-              <h3 className="text-base font-semibold text-white mb-1">{step.title}</h3>
-              <p className="text-gray-400 text-xs">{step.desc}</p>
+              <div className="mt-4">
+                <h3 className="font-pixel text-sm text-white mb-2">{step.title}</h3>
+                <p className="text-gray-400 text-xs">{step.desc}</p>
+              </div>
             </div>
           ))}
         </div>
