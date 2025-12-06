@@ -75,6 +75,73 @@ export function getContractWithSigner() {
 }
 
 /**
+ * Mint a pending query as NFT (for later resolution)
+ */
+export async function mintPendingQueryNFT(
+  to: string,
+  title: string,
+  category: string,
+  endTime: number
+): Promise<{ tokenId: number; txHash: string }> {
+  const contract = getContractWithSigner();
+
+  const tx = await contract.mintQuery(to, title, category, endTime);
+  const receipt = await tx.wait();
+
+  // Parse the QueryMinted event to get tokenId
+  const mintEvent = receipt.logs.find((log: ethers.Log) => {
+    try {
+      const parsed = contract.interface.parseLog({
+        topics: log.topics as string[],
+        data: log.data,
+      });
+      return parsed?.name === "QueryMinted";
+    } catch {
+      return false;
+    }
+  });
+
+  let tokenId = 0;
+  if (mintEvent) {
+    const parsed = contract.interface.parseLog({
+      topics: mintEvent.topics as string[],
+      data: mintEvent.data,
+    });
+    tokenId = Number(parsed?.args[0] || 0);
+  }
+
+  return {
+    tokenId,
+    txHash: receipt.hash,
+  };
+}
+
+/**
+ * Resolve a pending query with AI oracle result
+ */
+export async function resolveQueryNFT(
+  tokenId: number,
+  winningOption: string,
+  aiReasoning: string,
+  verificationHash: string
+): Promise<{ txHash: string }> {
+  const contract = getContractWithSigner();
+
+  const tx = await contract.resolveQuery(
+    tokenId,
+    winningOption,
+    aiReasoning,
+    verificationHash
+  );
+
+  const receipt = await tx.wait();
+
+  return {
+    txHash: receipt.hash,
+  };
+}
+
+/**
  * Mint a resolved query as NFT
  */
 export async function mintResolvedQueryNFT(

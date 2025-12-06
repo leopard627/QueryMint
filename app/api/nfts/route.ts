@@ -5,6 +5,7 @@ export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
     const tokenId = searchParams.get("tokenId");
+    const statusFilter = searchParams.get("status"); // "pending", "resolved", or "all"
 
     const contractAddress = process.env.NEXT_PUBLIC_CONTRACT_ADDRESS;
     if (!contractAddress) {
@@ -34,6 +35,7 @@ export async function GET(request: NextRequest) {
         metadata = JSON.parse(Buffer.from(base64, "base64").toString());
       }
 
+      const statusCode = Number(record.status);
       return NextResponse.json({
         tokenId: id,
         record: {
@@ -41,7 +43,8 @@ export async function GET(request: NextRequest) {
           category: record.category,
           totalPool: record.totalPool.toString(),
           endTime: record.endTime.toString(),
-          status: ["Pending", "Resolved", "Failed"][record.status],
+          status: ["Pending", "Resolved", "Failed"][statusCode],
+          statusCode,
           winningOption: record.winningOption,
           aiProvider: record.aiProvider,
           aiModel: record.aiModel,
@@ -55,19 +58,36 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Get all NFTs
+    // Get all NFTs with optional status filter
     const totalSupply = await getTotalSupply();
     const nfts = [];
+    let pendingCount = 0;
+    let resolvedCount = 0;
 
-    for (let i = 0; i < Math.min(totalSupply, 50); i++) {
+    for (let i = 0; i < Math.min(totalSupply, 100); i++) {
       try {
         const record = await getQueryRecord(i);
+        const statusCode = Number(record.status);
+        const status = ["Pending", "Resolved", "Failed"][statusCode];
+
+        // Count by status
+        if (statusCode === 0) pendingCount++;
+        if (statusCode === 1) resolvedCount++;
+
+        // Filter by status if specified
+        if (statusFilter) {
+          if (statusFilter === "pending" && statusCode !== 0) continue;
+          if (statusFilter === "resolved" && statusCode !== 1) continue;
+        }
+
         nfts.push({
           tokenId: i,
           title: record.title,
           category: record.category,
-          status: ["Pending", "Resolved", "Failed"][record.status],
+          status,
+          statusCode,
           winningOption: record.winningOption,
+          endTime: record.endTime.toString(),
           creator: record.creator,
           createdAt: record.createdAt.toString(),
         });
@@ -78,6 +98,8 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       totalSupply,
+      pendingCount,
+      resolvedCount,
       nfts,
     });
   } catch (error) {

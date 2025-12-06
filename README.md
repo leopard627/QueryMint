@@ -10,11 +10,12 @@ QueryMint is a decentralized AI Oracle that allows users to query AI models and 
 
 ### Key Features
 
-- **x402 Payment Protocol**: Pay 0.001 USDC per query via x402 standard
+- **Prediction Market**: Create markets for free, resolve later with AI
+- **x402 Payment Protocol**: Pay 0.001 USDC per resolution via x402 standard
 - **AI Oracle**: Powered by Flock.io (Qwen3 30B model)
-- **NFT Minting**: Every resolved query is minted as an NFT with full metadata
+- **NFT Minting**: Every query is minted as an NFT (Pending or Resolved)
 - **On-chain Verification**: AI provider, model, reasoning, and verification hash stored on-chain
-- **Market View**: Browse all resolved query NFTs
+- **Dual Market View**: Browse Pending and Resolved markets separately
 
 ## Tech Stack
 

@@ -48,6 +48,15 @@ const CATEGORIES = [
 
 const QUERY_PRICE = "$0.001 USDC";
 
+type QueryMode = "instant" | "create";
+
+interface CreateResult {
+  success: boolean;
+  tokenId: number;
+  txHash: string;
+  explorerUrl: string;
+}
+
 export default function Home() {
   const { address, isConnected } = useAccount();
   const { data: walletClient } = useWalletClient();
@@ -58,12 +67,14 @@ export default function Home() {
     setMounted(true);
   }, []);
 
+  const [mode, setMode] = useState<QueryMode>("instant");
   const [question, setQuestion] = useState("");
   const [category, setCategory] = useState("Crypto");
   const [options, setOptions] = useState(["Yes", "No"]);
   const [isLoading, setIsLoading] = useState(false);
   const [loadingStep, setLoadingStep] = useState("");
   const [result, setResult] = useState<QueryResult | null>(null);
+  const [createResult, setCreateResult] = useState<CreateResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [paymentRequired, setPaymentRequired] = useState<PaymentRequirement | null>(null);
 
@@ -144,8 +155,67 @@ export default function Home() {
     }
   }, [walletClient, address, publicClient]);
 
+  const handleCreateMarket = async () => {
+    if (!isConnected || !address) {
+      setError("Please connect your wallet first.");
+      return;
+    }
+
+    if (!question.trim()) {
+      setError("Please enter a question");
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setCreateResult(null);
+
+    try {
+      setLoadingStep("Creating market...");
+      const response = await fetch("/api/create-query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: question.trim(),
+          category,
+          walletAddress: address,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to create market");
+      }
+
+      setLoadingStep("Complete!");
+      setCreateResult({
+        success: true,
+        tokenId: data.tokenId,
+        txHash: data.txHash,
+        explorerUrl: data.explorerUrl,
+      });
+    } catch (err) {
+      console.error("Create market error:", err);
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Failed to create market. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+      setLoadingStep("");
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (mode === "create") {
+      await handleCreateMarket();
+      return;
+    }
+
     if (!isConnected || !address) {
       setError("Please connect your wallet first.");
       return;
@@ -170,6 +240,7 @@ export default function Home() {
     setIsLoading(true);
     setError(null);
     setResult(null);
+    setCreateResult(null);
     setPaymentRequired(null);
 
     try {
@@ -247,17 +318,48 @@ export default function Home() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
         {/* Hero */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="text-4xl font-bold text-white mb-4">
-            Pay. Query. <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Mint.</span>
+            {mode === "instant" ? (
+              <>Pay. Query. <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Mint.</span></>
+            ) : (
+              <>Create. Predict. <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-500">Resolve.</span></>
+            )}
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Use x402 protocol to pay for AI Oracle queries powered by Flock.io.
-            Get verifiable answers minted as NFTs on Avalanche.
+            {mode === "instant"
+              ? "Use x402 protocol to pay for AI Oracle queries powered by Flock.io. Get verifiable answers minted as NFTs on Avalanche."
+              : "Create prediction markets for free. Anyone can resolve them later using AI Oracle."}
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full">
-            <span className="text-purple-300 text-sm">Query Price:</span>
-            <span className="text-white font-medium">{QUERY_PRICE}</span>
+        </div>
+
+        {/* Mode Toggle */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex bg-white/5 border border-white/10 rounded-xl p-1">
+            <button
+              type="button"
+              onClick={() => { setMode("instant"); setError(null); setResult(null); setCreateResult(null); }}
+              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+                mode === "instant"
+                  ? "bg-purple-500/20 text-purple-400 border border-purple-500/30"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              Instant Query
+              <span className="ml-2 text-xs opacity-70">{QUERY_PRICE}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setMode("create"); setError(null); setResult(null); setCreateResult(null); }}
+              className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
+                mode === "create"
+                  ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              Create Market
+              <span className="ml-2 text-xs opacity-70">Free</span>
+            </button>
           </div>
         </div>
 
@@ -359,7 +461,11 @@ export default function Home() {
             <button
               type="submit"
               disabled={!mounted || isLoading || !isConnected}
-              className="w-full py-4 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-medium rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-lg shadow-purple-500/25"
+              className={`w-full py-4 text-white font-medium rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-lg ${
+                mode === "instant"
+                  ? "bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-purple-500/25"
+                  : "bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 shadow-orange-500/25"
+              }`}
             >
               {!mounted ? (
                 "Connect Wallet to Continue"
@@ -373,18 +479,29 @@ export default function Home() {
                 </>
               ) : !isConnected ? (
                 "Connect Wallet to Continue"
-              ) : (
+              ) : mode === "instant" ? (
                 <>
                   Pay {QUERY_PRICE} & Query Oracle
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </>
+              ) : (
+                <>
+                  Create Market (Free)
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                </>
               )}
             </button>
 
             <p className="text-center text-xs text-gray-500">
-              Powered by <span className="text-purple-400">x402</span> payment protocol
+              {mode === "instant" ? (
+                <>Powered by <span className="text-purple-400">x402</span> payment protocol</>
+              ) : (
+                <>Market will be created as pending NFT on Avalanche</>
+              )}
             </p>
           </form>
         </div>
@@ -449,6 +566,67 @@ export default function Home() {
             <div className="mt-4 text-xs text-gray-500">
               <span className="text-gray-400">Verification Hash:</span>{" "}
               <span className="font-mono">{result.result.verificationHash}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Create Market Result */}
+        {createResult && (
+          <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-8 mb-8">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">Market Created!</h3>
+                <p className="text-sm text-gray-400">Pending NFT minted on Avalanche</p>
+              </div>
+            </div>
+
+            <div className="mb-6 p-4 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-xl border border-yellow-500/20">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-400 mb-1">Token ID</p>
+                  <p className="text-2xl font-bold text-white">#{createResult.tokenId}</p>
+                </div>
+                <div className="px-4 py-2 bg-yellow-500/20 text-yellow-400 text-sm font-medium rounded-lg border border-yellow-500/30">
+                  Pending Resolution
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs text-gray-400">Transaction Hash</p>
+                  <p className="text-sm text-white font-mono">{createResult.txHash.slice(0, 20)}...</p>
+                </div>
+                <a
+                  href={createResult.explorerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-yellow-500/20 text-yellow-300 text-sm rounded-lg hover:bg-yellow-500/30 transition-colors"
+                >
+                  View on Explorer
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-6 p-4 bg-purple-500/10 rounded-xl border border-purple-500/20 text-center">
+              <p className="text-purple-300 text-sm mb-3">
+                Anyone can resolve this market by paying {QUERY_PRICE}
+              </p>
+              <a
+                href="/market"
+                className="inline-flex items-center gap-2 px-6 py-2 bg-purple-500/20 text-purple-300 rounded-lg hover:bg-purple-500/30 transition-colors"
+              >
+                Go to Market
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
             </div>
           </div>
         )}
