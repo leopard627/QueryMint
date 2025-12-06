@@ -105,21 +105,35 @@ const generateActivity = (title: string) => {
 const getComments = (category: string) => COMMENTS_BY_CATEGORY[category] || COMMENTS_BY_CATEGORY.General;
 const getRelatedMarkets = (category: string) => RELATED_BY_CATEGORY[category] || RELATED_BY_CATEGORY.General;
 
-// Simulated chart data
+// Simulated chart data with seeded randomness for consistency
 const generateChartData = (days: number, resolved: boolean, yesWins?: boolean) => {
   const data = [];
   const now = Date.now();
-  let value = 50 + Math.random() * 20 - 10;
 
-  for (let i = days; i >= 0; i--) {
-    const time = now - i * 24 * 60 * 60 * 1000;
-    // Random walk with slight trend
-    value += (Math.random() - 0.48) * 8;
-    value = Math.max(10, Math.min(90, value));
+  // More data points for longer periods
+  const pointsPerDay = days <= 1 ? 24 : days <= 7 ? 4 : days <= 30 ? 2 : 1;
+  const totalPoints = days * pointsPerDay;
 
-    // If resolved, trend towards result
-    if (resolved && i < 3) {
-      value = yesWins ? value + (100 - value) * 0.3 : value * 0.7;
+  // Use a seeded starting value based on days for consistency
+  let value = 45 + (days % 10) * 2;
+
+  for (let i = totalPoints; i >= 0; i--) {
+    const time = now - (i / pointsPerDay) * 24 * 60 * 60 * 1000;
+
+    // Pseudo-random walk (more volatile for shorter timeframes)
+    const volatility = days <= 1 ? 3 : days <= 7 ? 5 : days <= 30 ? 6 : 8;
+    const seed = Math.sin(i * 12.9898 + days * 78.233) * 43758.5453;
+    const random = seed - Math.floor(seed);
+    value += (random - 0.48) * volatility;
+    value = Math.max(15, Math.min(85, value));
+
+    // If resolved, trend towards result near the end
+    const endThreshold = Math.max(3, totalPoints * 0.1);
+    if (resolved && i < endThreshold) {
+      const progress = 1 - (i / endThreshold);
+      value = yesWins
+        ? value + (95 - value) * progress * 0.3
+        : value - (value - 5) * progress * 0.3;
     }
 
     data.push({ time, value: Math.round(value) });
@@ -141,12 +155,31 @@ export default function PreviewPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedOption, setSelectedOption] = useState<"yes" | "no">("yes");
   const [chartData, setChartData] = useState<Array<{ time: number; value: number }>>([]);
+  const [chartPeriod, setChartPeriod] = useState<"1D" | "1W" | "1M" | "All">("1W");
+
+  const getPeriodDays = (period: "1D" | "1W" | "1M" | "All") => {
+    switch (period) {
+      case "1D": return 1;
+      case "1W": return 7;
+      case "1M": return 30;
+      case "All": return 90;
+    }
+  };
 
   useEffect(() => {
     if (tokenId) {
       fetchNFT();
     }
   }, [tokenId]);
+
+  useEffect(() => {
+    if (nft) {
+      const isResolved = nft.record.statusCode === 1;
+      const yesWins = nft.record.winningOption?.toLowerCase().includes("yes") ||
+                      nft.record.winningOption?.includes("1");
+      setChartData(generateChartData(getPeriodDays(chartPeriod), isResolved, yesWins));
+    }
+  }, [chartPeriod, nft]);
 
   const fetchNFT = async () => {
     try {
@@ -160,11 +193,11 @@ export default function PreviewPage() {
 
       setNft(data);
 
-      // Generate chart data based on resolution status
+      // Generate initial chart data
       const isResolved = data.record.statusCode === 1;
       const yesWins = data.record.winningOption?.toLowerCase().includes("yes") ||
                       data.record.winningOption?.includes("1");
-      setChartData(generateChartData(14, isResolved, yesWins));
+      setChartData(generateChartData(getPeriodDays(chartPeriod), isResolved, yesWins));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load NFT");
     } finally {
@@ -375,11 +408,14 @@ export default function PreviewPage() {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-semibold">Price History</h2>
                 <div className="flex gap-2">
-                  {["1D", "1W", "1M", "All"].map((period) => (
+                  {(["1D", "1W", "1M", "All"] as const).map((period) => (
                     <button
                       key={period}
-                      className={`px-3 py-1 rounded-lg text-xs ${
-                        period === "1W" ? "bg-white/10 text-white" : "text-gray-500 hover:text-white"
+                      onClick={() => setChartPeriod(period)}
+                      className={`px-3 py-1 rounded-lg text-xs transition-all ${
+                        chartPeriod === period
+                          ? "bg-white/10 text-white"
+                          : "text-gray-500 hover:text-white hover:bg-white/5"
                       }`}
                     >
                       {period}
