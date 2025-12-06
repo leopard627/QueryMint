@@ -1,6 +1,6 @@
 # QueryMint
 
-**Decentralized AI Oracle & Prediction Market on Avalanche**
+**Prediction Market Maker with AI Oracle Resolution on Avalanche**
 
 > Hack2Build: Payments x402 Hackathon (December 2025)
 
@@ -8,15 +8,17 @@
 
 ## Problem
 
-Traditional prediction markets rely on centralized oracles for resolution, creating single points of failure and trust issues. Users need a transparent, verifiable way to resolve predictions using AI while maintaining on-chain proof.
+Traditional prediction markets face two major challenges:
+1. **High barrier to entry** - Creating markets requires significant capital and technical knowledge
+2. **Centralized resolution** - Markets rely on centralized oracles, creating trust issues and single points of failure
 
 ## Solution
 
-QueryMint is a decentralized prediction market where:
-- Anyone can create prediction markets (0.001 USDC)
-- AI Oracle (Flock.io) resolves markets with transparent reasoning
-- Every resolution is permanently recorded as an NFT on Avalanche
-- x402 protocol enables seamless micropayments
+QueryMint is a **Prediction Market Maker** that democratizes market creation:
+- Anyone can create prediction markets with just 0.001 USDC
+- **AI Oracle** (Flock.io) provides transparent, unbiased resolution with on-chain reasoning
+- Every market and resolution is permanently recorded as an NFT on Avalanche
+- x402 protocol enables frictionless micropayments for market creation and resolution
 
 ---
 
@@ -24,10 +26,11 @@ QueryMint is a decentralized prediction market where:
 
 | Feature | Description |
 |---------|-------------|
-| **Prediction Markets** | Create Yes/No markets with customizable resolution periods (1h - 1 year) |
-| **x402 Payments** | Pay-per-query micropayments (0.001 USDC) via x402 standard |
-| **AI Oracle** | Powered by Flock.io's Qwen3 30B model with on-chain reasoning |
-| **NFT Records** | Every market minted as NFT with full metadata on-chain |
+| **Market Maker** | Create prediction markets instantly with just 0.001 USDC |
+| **Flexible Resolution** | Set resolution periods from 1 hour to 1 year |
+| **AI Oracle Resolution** | Flock.io's Qwen3 30B model provides unbiased, transparent decisions |
+| **On-chain Proof** | Every market & resolution minted as NFT with verifiable metadata |
+| **x402 Micropayments** | Seamless pay-per-action via x402 protocol |
 | **Market Preview** | Polymarket-style UI with price charts and trading interface |
 
 ---
@@ -177,9 +180,9 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Hackathon Tracks
 
-- **x402 Payment Integration**: Native micropayment support for AI queries
-- **AI Oracle Innovation**: On-chain verifiable AI reasoning
-- **Avalanche DeFi**: Prediction market infrastructure
+- **x402 Payment Integration**: Micropayments for market creation & AI resolution
+- **Prediction Market Innovation**: Democratized market making with minimal cost
+- **AI Oracle**: On-chain verifiable AI reasoning with Flock.io
 
 ---
 
