@@ -517,6 +517,15 @@ export default function MarketPage() {
                             {selectedNFT.record.verificationHash}
                           </p>
                         </div>
+                        <Link
+                          href={`/preview/${selectedNFT.tokenId}`}
+                          className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-lg text-green-400 hover:text-green-300 hover:from-green-500/20 hover:to-emerald-500/20 transition-all"
+                        >
+                          <span className="text-sm font-medium">View Full Market</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                          </svg>
+                        </Link>
                         <a
                           href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
@@ -618,6 +627,15 @@ export default function MarketPage() {
                           <span className="text-xs text-gray-500">Resolution Available</span>
                           <span className="text-sm text-white">{formatDate(selectedNFT.record.endTime)}</span>
                         </div>
+                        <Link
+                          href={`/preview/${selectedNFT.tokenId}`}
+                          className="flex items-center justify-center gap-2 p-3 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-lg text-green-400 hover:text-green-300 hover:from-green-500/20 hover:to-emerald-500/20 transition-all"
+                        >
+                          <span className="text-sm font-medium">View Full Market</span>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                          </svg>
+                        </Link>
                         <a
                           href={`https://testnet.snowscan.xyz/nft/0xF106F161103154B232187C730b0d403A130a16a1/${selectedNFT.tokenId}`}
                           target="_blank"
