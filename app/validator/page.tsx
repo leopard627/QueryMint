@@ -78,15 +78,16 @@ export default function ValidatorPage() {
               <div>
                 <h2 className="font-pixel text-xl text-white mb-6">What is an AI Oracle Validator?</h2>
                 <p className="text-gray-400 mb-6 leading-relaxed">
-                  AI Oracle Validators are the backbone of QueryMint&apos;s decentralized prediction market resolution system.
-                  They run AI models to analyze questions, aggregate data from trusted sources, and submit verified results to the Avalanche blockchain.
+                  AI Oracle Validators are independent AI agents that form the decentralized resolution network for QueryMint.
+                  Each validator runs its own AI model (GPT, Gemini, or Claude) to analyze prediction market questions independently.
+                  The final resolution is determined through <span className="text-[#5CFFB5]">consensus</span> among multiple validators, ensuring unbiased and reliable outcomes.
                 </p>
                 <ul className="space-y-3">
                   {[
-                    "Run AI inference using QueryMint Agent (GPT, Gemini, Claude supported)",
-                    "Aggregate data from multiple trusted sources",
-                    "Submit verified results to Avalanche blockchain",
-                    "Earn $QMT tokens and resolution fees",
+                    "Each validator = Independent AI Agent (GPT, Gemini, Claude)",
+                    "Validators analyze questions and submit answers independently",
+                    "Consensus mechanism aggregates results for final decision",
+                    "Earn $QMT tokens and resolution fees for participation",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-gray-300">
                       <svg className="w-5 h-5 text-[#5CFFB5] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,8 +101,8 @@ export default function ValidatorPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { icon: "🔒", title: "Secure", desc: "TEE-based execution environment" },
-                  { icon: "⚡", title: "Fast", desc: "Sub-second response time" },
+                  { icon: "🤖", title: "AI Agent", desc: "Run your own AI model" },
+                  { icon: "🔗", title: "Consensus", desc: "Multi-agent agreement" },
                   { icon: "🌐", title: "Decentralized", desc: "No single point of failure" },
                   { icon: "💰", title: "Rewarding", desc: "Earn $QMT tokens" },
                 ].map((item, i) => (
@@ -234,31 +235,70 @@ export default function ValidatorPage() {
                 <div className="space-y-6">
                   <h3 className="font-pixel text-sm text-[#5CFFB5]">Overview</h3>
                   <p className="text-gray-400 leading-relaxed">
-                    QueryMint AI Oracle Validators form a decentralized network that powers prediction market resolution.
-                    Unlike traditional centralized oracles, our system leverages multiple AI models through Flock.io
-                    and requires consensus among validators for result verification.
+                    In QueryMint, each validator IS an independent AI agent. Validators run their own AI models
+                    (GPT, Gemini, or Claude) to analyze prediction market questions. Each validator submits its answer independently,
+                    and the final resolution is determined through a <span className="text-[#5CFFB5] font-medium">consensus mechanism</span> that
+                    aggregates responses from multiple AI agents.
                   </p>
+
+                  <div className="p-4 bg-[#5CFFB5]/10 border border-[#5CFFB5]/30 rounded">
+                    <h4 className="text-[#5CFFB5] text-sm mb-2">How Consensus Works</h4>
+                    <ul className="text-sm text-gray-400 space-y-1">
+                      <li>1. Each validator (AI agent) analyzes the question independently</li>
+                      <li>2. Validators submit their answers to the consensus layer</li>
+                      <li>3. Consensus mechanism compares all responses</li>
+                      <li>4. Final answer is determined by majority agreement (≥66%)</li>
+                      <li>5. Result is recorded on-chain with full transparency</li>
+                    </ul>
+                  </div>
+
                   <div className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
                     <h4 className="text-white text-sm mb-3">Validator Network Architecture</h4>
                     <pre className="text-xs text-gray-400 overflow-x-auto">
-{`┌─────────────────────────────────────────────────────────┐
-│                    QueryMint Protocol                    │
-└─────────────────────────┬───────────────────────────────┘
-                          │
-          ┌───────────────┼───────────────┐
-          │               │               │
-    ┌─────▼─────┐   ┌─────▼─────┐   ┌─────▼─────┐
-    │Validator 1│   │Validator 2│   │Validator N│
-    │  (Node)   │   │  (Node)   │   │  (Node)   │
-    └─────┬─────┘   └─────┬─────┘   └─────┬─────┘
-          │               │               │
-          └───────────────┼───────────────┘
-                          │
-              ┌───────────▼───────────┐
-              │   Flock.io AI Agent   │
-              │  (GPT/Claude/Gemini)  │
-              └───────────────────────┘`}
+{`                    ┌─────────────────────┐
+                    │  Prediction Market  │
+                    │     (Question)      │
+                    └──────────┬──────────┘
+                               │
+           ┌───────────────────┼───────────────────┐
+           │                   │                   │
+   ┌───────▼───────┐   ┌───────▼───────┐   ┌───────▼───────┐
+   │  Validator 1  │   │  Validator 2  │   │  Validator N  │
+   │ ┌───────────┐ │   │ ┌───────────┐ │   │ ┌───────────┐ │
+   │ │  AI Agent │ │   │ │  AI Agent │ │   │ │  AI Agent │ │
+   │ │   (GPT)   │ │   │ │ (Gemini)  │ │   │ │ (Claude)  │ │
+   │ └───────────┘ │   │ └───────────┘ │   │ └───────────┘ │
+   │   Answer: A   │   │   Answer: A   │   │   Answer: A   │
+   └───────┬───────┘   └───────┬───────┘   └───────┬───────┘
+           │                   │                   │
+           └───────────────────┼───────────────────┘
+                               │
+                    ┌──────────▼──────────┐
+                    │  Consensus Layer    │
+                    │  (Majority: 3/3 A)  │
+                    └──────────┬──────────┘
+                               │
+                    ┌──────────▼──────────┐
+                    │  Final Resolution   │
+                    │  Answer: A (100%)   │
+                    │  → On-chain Record  │
+                    └─────────────────────┘`}
                     </pre>
+                  </div>
+
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-white/5 rounded border border-[#2a2a2a]">
+                      <h5 className="text-white text-sm mb-2">Diversity</h5>
+                      <p className="text-xs text-gray-500">Different AI models reduce bias and increase accuracy</p>
+                    </div>
+                    <div className="p-4 bg-white/5 rounded border border-[#2a2a2a]">
+                      <h5 className="text-white text-sm mb-2">Redundancy</h5>
+                      <p className="text-xs text-gray-500">Multiple agents ensure no single point of failure</p>
+                    </div>
+                    <div className="p-4 bg-white/5 rounded border border-[#2a2a2a]">
+                      <h5 className="text-white text-sm mb-2">Transparency</h5>
+                      <p className="text-xs text-gray-500">All responses and consensus recorded on-chain</p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -692,28 +732,28 @@ npm run status`}
 
                   {[
                     {
-                      q: "What happens if my validator goes offline?",
-                      a: "If your validator is offline for more than 24 hours consecutively, you may face a 1% stake slashing. We recommend setting up monitoring and alerts to prevent downtime."
+                      q: "What exactly is a validator in QueryMint?",
+                      a: "A validator IS an AI agent. Each validator runs its own AI model (GPT, Gemini, or Claude) to analyze prediction market questions. Multiple validators submit answers independently, and consensus determines the final result."
+                    },
+                    {
+                      q: "How does the consensus mechanism work?",
+                      a: "When a market needs resolution, multiple AI agent validators analyze the question independently. Each submits their answer, and the consensus layer aggregates results. If ≥66% of validators agree, the answer is finalized and recorded on-chain."
                     },
                     {
                       q: "Can I run multiple validator nodes?",
-                      a: "Yes, you can run multiple nodes, but each node requires its own 500 AVAX minimum stake. Running multiple nodes can increase your earning potential."
+                      a: "Yes, you can run multiple nodes with different AI models. Each node requires its own $1M stake. Running multiple nodes with diverse AI models increases network reliability and your earning potential."
                     },
                     {
-                      q: "How are validators selected for queries?",
-                      a: "Validators are selected using a weighted random algorithm based on stake amount, uptime, and historical accuracy. Higher-tier validators have priority access to more queries."
+                      q: "What AI models can I use for my validator?",
+                      a: "You can configure your validator to use OpenAI (GPT-4), Google (Gemini), or Anthropic (Claude). Having diverse AI models across the network improves consensus quality and reduces bias."
                     },
                     {
-                      q: "What AI models can I use?",
-                      a: "QueryMint Agent supports multiple AI providers including OpenAI (GPT-4), Google (Gemini), and Anthropic (Claude). You can configure your preferred model in the validator settings."
+                      q: "What happens if validators disagree?",
+                      a: "If validators cannot reach 66% consensus, additional validators are called in. In rare cases of persistent disagreement, the market may be marked as 'Disputed' for manual review or extended voting."
                     },
                     {
                       q: "When will the mainnet launch?",
                       a: "We plan to launch on Avalanche mainnet in Q2 2025, following the testnet validator program and security audits."
-                    },
-                    {
-                      q: "How do I get testnet AVAX for testing?",
-                      a: "You can get testnet AVAX from the official Avalanche faucet at faucet.avax.network. For larger amounts needed for testing, contact our team."
                     },
                   ].map((faq, i) => (
                     <div key={i} className="p-4 bg-[#050507] rounded border border-[#2a2a2a]">
