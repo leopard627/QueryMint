@@ -1,8 +1,21 @@
 "use client";
 
-import { useAccount, useConnect, useDisconnect, useSwitchChain, useChainId } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useSwitchChain, useChainId, useReadContract } from "wagmi";
 import { avalancheFuji } from "wagmi/chains";
 import { useState, useCallback, useEffect } from "react";
+import { formatUnits } from "viem";
+import Image from "next/image";
+
+const USDC_ADDRESS = "0x5425890298aed601595a70AB815c96711a31Bc65";
+const USDC_ABI = [
+  {
+    name: "balanceOf",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+] as const;
 
 export function ConnectButton() {
   const { address, isConnected, chain } = useAccount();
@@ -13,6 +26,23 @@ export function ConnectButton() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const { data: usdcBalance } = useReadContract({
+    address: USDC_ADDRESS,
+    abi: USDC_ABI,
+    functionName: "balanceOf",
+    args: address ? [address] : undefined,
+    query: {
+      enabled: !!address && isConnected,
+      refetchInterval: 10000,
+    },
+  });
+
+  const formattedBalance = usdcBalance
+    ? parseFloat(formatUnits(usdcBalance, 6)).toFixed(2)
+    : "0.00";
+
+  const hasLowBalance = !usdcBalance || usdcBalance < BigInt(1000); // less than 0.001 USDC
 
   useEffect(() => {
     setMounted(true);
@@ -164,10 +194,37 @@ export function ConnectButton() {
             className="fixed inset-0 z-10"
             onClick={() => setShowDropdown(false)}
           />
-          <div className="absolute right-0 top-full mt-2 w-48 bg-slate-800 border border-white/10 rounded-xl shadow-xl z-20 overflow-hidden">
+          <div className="absolute right-0 top-full mt-2 w-56 bg-slate-800 border border-white/10 rounded-xl shadow-xl z-20 overflow-hidden">
             <div className="px-4 py-3 border-b border-white/10">
               <p className="text-xs text-gray-400">Connected</p>
               <p className="text-sm text-white font-mono truncate">{address}</p>
+            </div>
+            <div className="px-4 py-3 border-b border-white/10">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src="/usd-coin-usdc-logo.svg"
+                    alt="USDC"
+                    width={20}
+                    height={20}
+                  />
+                  <span className="text-xs text-gray-400">USDC Balance</span>
+                </div>
+                <span className="text-sm text-white font-medium">{formattedBalance}</span>
+              </div>
+              {hasLowBalance && (
+                <a
+                  href="https://faucet.circle.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center gap-1.5 text-xs text-[#5CFFB5] hover:text-[#7CFFCB] transition-colors"
+                >
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                  Get test USDC from Faucet
+                </a>
+              )}
             </div>
             <button
               onClick={handleDisconnect}
