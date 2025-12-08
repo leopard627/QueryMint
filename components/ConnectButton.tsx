@@ -39,8 +39,8 @@ export function ConnectButton() {
   });
 
   const formattedBalance = usdcBalance
-    ? parseFloat(formatUnits(usdcBalance, 6)).toFixed(2)
-    : "0.00";
+    ? parseFloat(formatUnits(usdcBalance, 6)).toFixed(4)
+    : "0.0000";
 
   const hasLowBalance = !usdcBalance || usdcBalance < BigInt(1000); // less than 0.001 USDC
 
