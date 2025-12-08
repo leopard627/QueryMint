@@ -278,10 +278,47 @@ export default function MarketPage() {
           </div>
         )}
 
-        {/* Loading State */}
+        {/* Loading State - Skeleton */}
         {loading && (
-          <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5CFFB5]" />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                className="bg-white/5 border-2 border-[#2a2a2a] rounded overflow-hidden pixel-border"
+              >
+                {/* Category bar skeleton */}
+                <div className="h-1 skeleton-dark" />
+
+                <div className="p-6">
+                  {/* Header skeleton */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="h-4 w-8 rounded skeleton-dark" />
+                    <div className="flex items-center gap-2">
+                      <div className="h-6 w-16 rounded skeleton-dark" />
+                      <div className="h-6 w-14 rounded skeleton-dark" />
+                    </div>
+                  </div>
+
+                  {/* Title skeleton */}
+                  <div className="space-y-2 mb-3 h-10">
+                    <div className="h-4 rounded w-full skeleton-dark" />
+                    <div className="h-4 rounded w-3/4 skeleton-dark" />
+                  </div>
+
+                  {/* Status box skeleton */}
+                  <div className="p-3 bg-[#0a0a0c] border border-[#2a2a2a] rounded h-16">
+                    <div className="h-3 w-20 rounded mb-2 skeleton-dark" />
+                    <div className="h-4 w-32 rounded skeleton-dark" />
+                  </div>
+
+                  {/* Footer skeleton */}
+                  <div className="flex items-center justify-between mt-4">
+                    <div className="h-3 w-24 rounded skeleton-dark" />
+                    <div className="h-3 w-16 rounded skeleton-dark" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
 
@@ -419,8 +456,47 @@ export default function MarketPage() {
               </div>
 
               {loadingDetail ? (
-                <div className="flex justify-center items-center py-16">
-                  <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#5CFFB5]" />
+                <div className="p-6 pt-10">
+                  {/* Tags skeleton */}
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="h-6 w-16 rounded skeleton-dark" />
+                    <div className="h-6 w-20 rounded skeleton-dark" />
+                  </div>
+
+                  {/* Title skeleton */}
+                  <div className="space-y-2 mb-4">
+                    <div className="h-5 rounded w-full skeleton-dark" />
+                    <div className="h-5 rounded w-2/3 skeleton-dark" />
+                  </div>
+
+                  {/* Meta skeleton */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="h-4 w-24 rounded skeleton-dark" />
+                    <div className="h-4 w-28 rounded skeleton-dark" />
+                  </div>
+
+                  {/* Content box skeleton */}
+                  <div className="p-4 bg-[#050507] border border-[#2a2a2a] rounded mb-4">
+                    <div className="h-4 w-20 rounded mb-3 skeleton-dark" />
+                    <div className="h-6 w-24 rounded mb-4 skeleton-dark" />
+                    <div className="space-y-2">
+                      <div className="h-4 rounded w-full skeleton-dark" />
+                      <div className="h-4 rounded w-full skeleton-dark" />
+                      <div className="h-4 rounded w-3/4 skeleton-dark" />
+                    </div>
+                  </div>
+
+                  {/* AI Oracle skeleton */}
+                  <div className="p-4 bg-[#050507] border border-[#2a2a2a] rounded mb-4">
+                    <div className="h-4 w-24 rounded mb-3 skeleton-dark" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="h-12 rounded skeleton-dark" />
+                      <div className="h-12 rounded skeleton-dark" />
+                    </div>
+                  </div>
+
+                  {/* Button skeleton */}
+                  <div className="h-12 rounded skeleton-dark" />
                 </div>
               ) : (
                 <div className="p-6 pt-10">
