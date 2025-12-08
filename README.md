@@ -137,6 +137,9 @@ struct QueryRecord {
 - MetaMask wallet
 - Avalanche Fuji testnet AVAX & USDC
 
+> **Testing requires testnet USDC!**
+> Get free test USDC from [Circle Faucet](https://faucet.circle.com/) (select Avalanche Fuji)
+
 ### Installation
 
 ```bash
